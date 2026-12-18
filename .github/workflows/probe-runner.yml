@@ -9,13 +9,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - label: ubuntu-latest
+          - label: macos-15
           - label: macos-26
-          - label: xcode-27
     runs-on: ${{ matrix.label }}
     timeout-minutes: 10
     steps:
       - name: Show environment
         run: |
-          sw_vers
-          xcodebuild -version
+          sw_vers || true
+          xcodebuild -version || true
           ls -d /Applications/Xcode*.app || true
