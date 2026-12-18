@@ -5,18 +5,10 @@ on:
 
 jobs:
   probe:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - label: ubuntu-latest
-          - label: macos-15
-          - label: macos-26
-    runs-on: ${{ matrix.label }}
+    runs-on: xcode-27
     timeout-minutes: 10
     steps:
       - name: Show environment
         run: |
-          sw_vers || true
-          xcodebuild -version || true
-          ls -d /Applications/Xcode*.app || true
+          sw_vers
+          xcodebuild -version
