@@ -15,6 +15,8 @@ import PeerNameColorItem
 import WalletContext
 
 enum SettingsSection: Int, CaseIterable {
+    // MARK: Nocta
+    case nocta
     case edit
     case phone
     case accounts
@@ -208,6 +210,9 @@ func settingsItems(data: PeerInfoScreenData?, context: AccountContext, presentat
     
     // MARK: Swiftgram
     let sgWebSettings = context.currentAppConfiguration.with({ $0 }).sgWebSettings
+    items[.nocta]!.append(PeerInfoScreenDisclosureItem(id: 0, text: "Nocta", icon: UIImage(systemName: "moon.stars.fill")?.withTintColor(presentationData.theme.list.itemAccentColor, renderingMode: .alwaysOriginal), action: {
+        interaction.openSettings(.nocta)
+    }))
     items[.swiftgram]!.append(contentsOf: sgPeerInfoSettingsItems(context: context, paymentsEnabled: sgWebSettings.global.paymentsEnabled, presentationData: presentationData, interaction: interaction))
     //
 

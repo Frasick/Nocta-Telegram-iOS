@@ -169,6 +169,8 @@ enum PeerInfoContextSubject {
 }
 
 enum PeerInfoSettingsSection {
+    // MARK: Nocta
+    case nocta
     // MARK: Swiftgram
     case swiftgram
     case swiftgramPro

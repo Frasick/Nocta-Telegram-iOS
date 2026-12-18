@@ -54,6 +54,8 @@ extension PeerInfoScreenNode {
             }
         }
         switch section {
+        case .nocta:
+            self.controller?.push(noctaSettingsController(context: self.context))
         case .swiftgram:
             self.controller?.push(sgSettingsController(context: self.context))
         case .swiftgramPro:
