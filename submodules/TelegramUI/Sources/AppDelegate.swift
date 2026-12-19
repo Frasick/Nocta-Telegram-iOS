@@ -328,7 +328,9 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
         let appGroupName = "group.\(baseAppBundleId)"
 
         let configuration = URLSessionConfiguration.background(withIdentifier: identifier)
-        configuration.sharedContainerIdentifier = appGroupName
+        if FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupName) != nil {
+            configuration.sharedContainerIdentifier = appGroupName
+        }
         configuration.isDiscretionary = false
         let session = URLSession(configuration: configuration, delegate: self, delegateQueue: .main)
         self.urlSessions.append(session)
@@ -723,9 +725,16 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
             networkEngineFactory: RustNetworkEngineFactory()
         )
         
-        guard let appGroupUrl = maybeAppGroupUrl else {
-            self.mainWindow?.presentNative(UIAlertController(title: nil, message: "Error 2", preferredStyle: .alert))
-            return true
+        let appGroupUrl: URL
+        if let resolvedAppGroupUrl = maybeAppGroupUrl {
+            appGroupUrl = resolvedAppGroupUrl
+        } else {
+            let fileManager = FileManager.default
+            let fallbackBaseUrl = (try? fileManager.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)) ?? URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)
+            let fallbackUrl = fallbackBaseUrl.appendingPathComponent("NoctaLocalContainer", isDirectory: true)
+            try? fileManager.createDirectory(at: fallbackUrl, withIntermediateDirectories: true)
+            appGroupUrl = fallbackUrl
+            NSLog("[SG.Launch] App-group container unavailable; using local fallback at \(fallbackUrl.path)")
         }
         
         var isDebugConfiguration = false

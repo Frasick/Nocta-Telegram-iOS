@@ -1,6 +1,8 @@
 import Combine
 import Foundation
+import UIKit
 import AccountContext
+import AvatarNode
 import TelegramCore
 import SwiftSignalKit
 
@@ -10,6 +12,7 @@ struct NoctaProfile: Equatable {
     let name: String
     let username: String
     let unread: Int32
+    let avatar: UIImage?
 
     var title: String {
         if !name.isEmpty { return name }
@@ -22,6 +25,15 @@ struct NoctaProfile: Equatable {
         let letters = source.filter { $0.isLetter || $0.isNumber }
         return String(letters.prefix(2)).uppercased()
     }
+
+    static func == (lhs: NoctaProfile, rhs: NoctaProfile) -> Bool {
+        lhs.recordID == rhs.recordID &&
+        lhs.userID == rhs.userID &&
+        lhs.name == rhs.name &&
+        lhs.username == rhs.username &&
+        lhs.unread == rhs.unread &&
+        lhs.avatar === rhs.avatar
+    }
 }
 
 @MainActor
@@ -33,6 +45,7 @@ final class NoctaAccountsModel: ObservableObject {
     private let context: AccountContext
     private var disposable: Disposable?
     private var nameDisposables: [Int64: Disposable] = [:]
+    private var avatarDisposables: [Int64: Disposable] = [:]
     private var started = false
 
     init(context: AccountContext) {
@@ -43,7 +56,8 @@ final class NoctaAccountsModel: ObservableObject {
             userID: userID,
             name: "Аккаунт",
             username: "",
-            unread: 0
+            unread: 0,
+            avatar: nil
         )
     }
 
@@ -61,7 +75,8 @@ final class NoctaAccountsModel: ObservableObject {
                         userID: userID,
                         name: existing?.name ?? "Аккаунт",
                         username: existing?.username ?? "",
-                        unread: unread
+                        unread: unread,
+                        avatar: existing?.avatar
                     )
                 }
                 if !items.isEmpty {
@@ -82,7 +97,7 @@ final class NoctaAccountsModel: ObservableObject {
             if nameDisposables[key] != nil { continue }
             let userID = accountContext.account.peerId.id._internalGetInt64Value()
             if accountContext.account.id != context.account.id && accounts.first(where: { $0.recordID == key }) == nil {
-                accounts.append(NoctaProfile(recordID: key, userID: userID, name: "Аккаунт", username: "", unread: 0))
+                accounts.append(NoctaProfile(recordID: key, userID: userID, name: "Аккаунт", username: "", unread: 0, avatar: nil))
             }
             let disposable = (accountContext.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: accountContext.account.peerId)) |> deliverOnMainQueue).start(next: { [weak self] peer in
                 MainActor.assumeIsolated {
@@ -91,12 +106,27 @@ final class NoctaAccountsModel: ObservableObject {
                     let username = peer.addressName ?? ""
                     if let index = self.accounts.firstIndex(where: { $0.recordID == key }) {
                         let old = self.accounts[index]
-                        let updated = NoctaProfile(recordID: old.recordID, userID: old.userID, name: title, username: username, unread: old.unread)
+                        let updated = NoctaProfile(recordID: old.recordID, userID: old.userID, name: title, username: username, unread: old.unread, avatar: old.avatar)
                         self.accounts[index] = updated
                         if self.profile.recordID == key {
                             self.profile = updated
                         }
                     }
+
+                    self.avatarDisposables[key]?.dispose()
+                    let avatarDisposable = (peerAvatarCompleteImage(account: accountContext.account, peer: peer, size: CGSize(width: 96, height: 96), round: true) |> deliverOnMainQueue).start(next: { [weak self] image in
+                        MainActor.assumeIsolated {
+                            guard let self, let image, !peer.profileImageRepresentations.isEmpty else { return }
+                            guard let index = self.accounts.firstIndex(where: { $0.recordID == key }) else { return }
+                            let old = self.accounts[index]
+                            let updated = NoctaProfile(recordID: old.recordID, userID: old.userID, name: old.name, username: old.username, unread: old.unread, avatar: image)
+                            self.accounts[index] = updated
+                            if self.profile.recordID == key {
+                                self.profile = updated
+                            }
+                        }
+                    })
+                    self.avatarDisposables[key] = avatarDisposable
                 }
             })
             nameDisposables[key] = disposable

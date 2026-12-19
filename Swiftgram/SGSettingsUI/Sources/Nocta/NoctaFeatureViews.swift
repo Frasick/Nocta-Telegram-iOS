@@ -335,27 +335,54 @@ struct NoctaStudioView: View {
 struct NoctaIconVariant: Identifiable {
     let id: String
     let title: String
-    let symbol: String
+    let iconName: String?
     let colors: [Color]
+}
+
+struct NoctaMoonMark: View {
+    var body: some View {
+        Canvas { context, size in
+            let s = min(size.width, size.height) / 108.0
+            let outer = Path(ellipseIn: CGRect(x: 31 * s, y: 31 * s, width: 46 * s, height: 46 * s))
+            context.fill(outer, with: .color(.white))
+            context.blendMode = .destinationOut
+            let cutout = Path(ellipseIn: CGRect(x: 43 * s, y: 22 * s, width: 48 * s, height: 48 * s))
+            context.fill(cutout, with: .color(.black))
+            context.blendMode = .normal
+
+            var sparkle = Path()
+            sparkle.move(to: CGPoint(x: 76 * s, y: 26.6 * s))
+            sparkle.addLine(to: CGPoint(x: 77.5 * s, y: 30.5 * s))
+            sparkle.addLine(to: CGPoint(x: 81.4 * s, y: 32 * s))
+            sparkle.addLine(to: CGPoint(x: 77.5 * s, y: 33.5 * s))
+            sparkle.addLine(to: CGPoint(x: 76 * s, y: 37.4 * s))
+            sparkle.addLine(to: CGPoint(x: 74.5 * s, y: 33.5 * s))
+            sparkle.addLine(to: CGPoint(x: 70.6 * s, y: 32 * s))
+            sparkle.addLine(to: CGPoint(x: 74.5 * s, y: 30.5 * s))
+            sparkle.closeSubpath()
+            context.fill(sparkle, with: .color(.white.opacity(0.9)))
+        }
+    }
 }
 
 struct NoctaIconPickerView: View {
     @AppStorage("nocta.ios.icon") private var selected = "nova"
+    @State private var message: String?
 
     private let variants: [NoctaIconVariant] = [
-        NoctaIconVariant(id: "nova", title: "Nova", symbol: "sparkle", colors: [Color(red: 0.46, green: 0.36, blue: 1.0), Color(red: 0.16, green: 0.12, blue: 0.42)]),
-        NoctaIconVariant(id: "eclipse", title: "Eclipse", symbol: "moon.fill", colors: [Color.black, Color(red: 0.25, green: 0.2, blue: 0.5)]),
-        NoctaIconVariant(id: "comet", title: "Comet", symbol: "sparkles", colors: [Color(red: 1.0, green: 0.55, blue: 0.2), Color(red: 0.35, green: 0.1, blue: 0.45)]),
-        NoctaIconVariant(id: "galaxy", title: "Galaxy", symbol: "circle.hexagongrid.fill", colors: [Color(red: 0.35, green: 0.2, blue: 0.8), Color(red: 0.05, green: 0.05, blue: 0.18)]),
-        NoctaIconVariant(id: "phases", title: "Phases", symbol: "circle.lefthalf.fill", colors: [Color(red: 0.25, green: 0.25, blue: 0.35), Color.black]),
-        NoctaIconVariant(id: "planet", title: "Planet", symbol: "globe", colors: [Color(red: 0.2, green: 0.55, blue: 0.95), Color(red: 0.05, green: 0.15, blue: 0.4)]),
-        NoctaIconVariant(id: "orbit", title: "Orbit", symbol: "circle.dashed", colors: [Color(red: 0.1, green: 0.6, blue: 0.65), Color(red: 0.02, green: 0.12, blue: 0.2)]),
-        NoctaIconVariant(id: "shooting", title: "Shooting", symbol: "star.fill", colors: [Color(red: 0.95, green: 0.75, blue: 0.25), Color(red: 0.3, green: 0.12, blue: 0.1)]),
-        NoctaIconVariant(id: "clouds", title: "Clouds", symbol: "cloud.fill", colors: [Color(red: 0.55, green: 0.7, blue: 0.95), Color(red: 0.25, green: 0.35, blue: 0.65)]),
-        NoctaIconVariant(id: "half", title: "Half", symbol: "moon.stars.fill", colors: [Color(red: 0.3, green: 0.22, blue: 0.75), Color.black]),
-        NoctaIconVariant(id: "cat", title: "Cat", symbol: "pawprint.fill", colors: [Color(red: 0.95, green: 0.3, blue: 0.35), Color(red: 0.35, green: 0.05, blue: 0.12)]),
-        NoctaIconVariant(id: "star", title: "Star", symbol: "sun.max.fill", colors: [Color(red: 1.0, green: 0.8, blue: 0.3), Color(red: 0.65, green: 0.2, blue: 0.15)]),
-        NoctaIconVariant(id: "moon", title: "Moon", symbol: "moon.circle.fill", colors: [Color(red: 0.55, green: 0.45, blue: 1.0), Color(red: 0.12, green: 0.08, blue: 0.35)])
+        NoctaIconVariant(id: "nova", title: "Nova", iconName: nil, colors: [Color(red: 0.43, green: 0.48, blue: 1.0), Color(red: 0.043, green: 0.063, blue: 0.125)]),
+        NoctaIconVariant(id: "eclipse", title: "Eclipse", iconName: "SGBlack", colors: [Color.black, Color(red: 0.18, green: 0.14, blue: 0.4)]),
+        NoctaIconVariant(id: "comet", title: "Comet", iconName: "SGLegacy", colors: [Color(red: 1.0, green: 0.55, blue: 0.2), Color(red: 0.35, green: 0.1, blue: 0.45)]),
+        NoctaIconVariant(id: "galaxy", title: "Galaxy", iconName: "SGInverted", colors: [Color(red: 0.35, green: 0.2, blue: 0.8), Color(red: 0.05, green: 0.05, blue: 0.18)]),
+        NoctaIconVariant(id: "phases", title: "Phases", iconName: "SGWhite", colors: [Color(red: 0.25, green: 0.25, blue: 0.35), Color.black]),
+        NoctaIconVariant(id: "planet", title: "Planet", iconName: "SGNight", colors: [Color(red: 0.2, green: 0.55, blue: 0.95), Color(red: 0.05, green: 0.15, blue: 0.4)]),
+        NoctaIconVariant(id: "orbit", title: "Orbit", iconName: "SGSky", colors: [Color(red: 0.1, green: 0.6, blue: 0.65), Color(red: 0.02, green: 0.12, blue: 0.2)]),
+        NoctaIconVariant(id: "shooting", title: "Shooting", iconName: "SGTitanium", colors: [Color(red: 0.95, green: 0.75, blue: 0.25), Color(red: 0.3, green: 0.12, blue: 0.1)]),
+        NoctaIconVariant(id: "clouds", title: "Clouds", iconName: "SGNeon", colors: [Color(red: 0.55, green: 0.7, blue: 0.95), Color(red: 0.25, green: 0.35, blue: 0.65)]),
+        NoctaIconVariant(id: "half", title: "Half", iconName: "SGNeonBlue", colors: [Color(red: 0.3, green: 0.22, blue: 0.75), Color.black]),
+        NoctaIconVariant(id: "cat", title: "Cat", iconName: "SGGlass", colors: [Color(red: 0.95, green: 0.3, blue: 0.35), Color(red: 0.35, green: 0.05, blue: 0.12)]),
+        NoctaIconVariant(id: "star", title: "Star", iconName: "SGSparkling", colors: [Color(red: 1.0, green: 0.8, blue: 0.3), Color(red: 0.65, green: 0.2, blue: 0.15)]),
+        NoctaIconVariant(id: "moon", title: "Moon", iconName: "SGGold", colors: [Color(red: 0.55, green: 0.45, blue: 1.0), Color(red: 0.12, green: 0.08, blue: 0.35)])
     ]
 
     var body: some View {
@@ -367,25 +394,30 @@ struct NoctaIconPickerView: View {
                         VStack(alignment: .leading, spacing: 6) {
                             Text("Иконки запуска")
                                 .font(.title2.bold())
-                            Text("13 вариантов оформления: Nova, Eclipse, Comet, Galaxy, Phases, Planet, Orbit, Shooting, Clouds, Half, Cat и другие.")
+                            Text("13 вариантов оформления с фирменной луной Nocta: Nova, Eclipse, Comet, Galaxy, Phases, Planet, Orbit, Shooting, Clouds, Half, Cat, Star и Moon.")
                                 .font(.subheadline)
                                 .foregroundStyle(NoctaTheme.muted)
+                            if let message {
+                                Text(message)
+                                    .font(.caption)
+                                    .foregroundStyle(NoctaTheme.muted)
+                            }
                         }
                     }
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 92), spacing: 12)], spacing: 12) {
                         ForEach(variants) { variant in
                             Button {
-                                selected = variant.id
+                                apply(variant)
                             } label: {
                                 VStack(spacing: 8) {
                                     ZStack {
                                         RoundedRectangle(cornerRadius: 20, style: .continuous)
                                             .fill(LinearGradient(colors: variant.colors, startPoint: .topLeading, endPoint: .bottomTrailing))
-                                            .frame(width: 72, height: 72)
-                                        Image(systemName: variant.symbol)
-                                            .font(.system(size: 30, weight: .semibold))
-                                            .foregroundStyle(.white)
+                                        NoctaMoonMark()
+                                            .frame(width: 52, height: 52)
                                     }
+                                    .frame(width: 72, height: 72)
+                                    .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                                     .overlay(
                                         RoundedRectangle(cornerRadius: 20, style: .continuous)
                                             .stroke(selected == variant.id ? NoctaTheme.accent : Color.clear, lineWidth: 3)
@@ -403,6 +435,23 @@ struct NoctaIconPickerView: View {
                     }
                 }
                 .padding(16)
+            }
+        }
+    }
+
+    private func apply(_ variant: NoctaIconVariant) {
+        guard UIApplication.shared.supportsAlternateIcons else {
+            message = "Смена иконки недоступна на этом устройстве"
+            return
+        }
+        UIApplication.shared.setAlternateIconName(variant.iconName) { error in
+            DispatchQueue.main.async {
+                if let error {
+                    message = "Не удалось сменить иконку: " + error.localizedDescription
+                } else {
+                    selected = variant.id
+                    message = nil
+                }
             }
         }
     }

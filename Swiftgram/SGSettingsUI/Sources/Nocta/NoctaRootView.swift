@@ -1,6 +1,7 @@
 import AccountContext
 import Combine
 import SwiftUI
+import UIKit
 
 enum NoctaPage: String, Identifiable {
     case gifts
@@ -249,19 +250,29 @@ struct NoctaRootView: View {
             accounts.switchToNextAccount()
         } label: {
             HStack(spacing: 12) {
-                ZStack {
-                    Circle()
-                        .fill(
-                            LinearGradient(
-                                colors: [NoctaTheme.accent, NoctaTheme.red],
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing
-                            )
-                        )
-                        .frame(width: 48, height: 48)
-                    Text(accounts.profile.initials.isEmpty ? "N" : accounts.profile.initials)
-                        .font(.headline.bold())
-                        .foregroundStyle(.white)
+                Group {
+                    if let avatar = accounts.profile.avatar {
+                        Image(uiImage: avatar)
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: 48, height: 48)
+                            .clipShape(Circle())
+                    } else {
+                        ZStack {
+                            Circle()
+                                .fill(
+                                    LinearGradient(
+                                        colors: [NoctaTheme.accent, NoctaTheme.red],
+                                        startPoint: .topLeading,
+                                        endPoint: .bottomTrailing
+                                    )
+                                )
+                                .frame(width: 48, height: 48)
+                            Text(accounts.profile.initials.isEmpty ? "N" : accounts.profile.initials)
+                                .font(.headline.bold())
+                                .foregroundStyle(.white)
+                        }
+                    }
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(accounts.profile.title)
