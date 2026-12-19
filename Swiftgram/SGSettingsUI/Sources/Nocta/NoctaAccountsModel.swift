@@ -51,26 +51,28 @@ final class NoctaAccountsModel: ObservableObject {
         guard !started else { return }
         started = true
         self.disposable = (context.sharedContext.activeAccountContexts |> deliverOnMainQueue).start(next: { [weak self] value in
-            guard let self else { return }
-            let items: [NoctaProfile] = value.accounts.map { recordID, accountContext, unread in
-                let userID = accountContext.account.peerId.id._internalGetInt64Value()
-                let existing = self.accounts.first { $0.recordID == recordID.int64 }
-                return NoctaProfile(
-                    recordID: recordID.int64,
-                    userID: userID,
-                    name: existing?.name ?? "Аккаунт",
-                    username: existing?.username ?? "",
-                    unread: unread
-                )
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                let items: [NoctaProfile] = value.accounts.map { recordID, accountContext, unread in
+                    let userID = accountContext.account.peerId.id._internalGetInt64Value()
+                    let existing = self.accounts.first { $0.recordID == recordID.int64 }
+                    return NoctaProfile(
+                        recordID: recordID.int64,
+                        userID: userID,
+                        name: existing?.name ?? "Аккаунт",
+                        username: existing?.username ?? "",
+                        unread: unread
+                    )
+                }
+                if !items.isEmpty {
+                    self.accounts = items
+                }
+                let activeRecordID = value.primary?.account.id.int64 ?? self.context.account.id.int64
+                if let active = self.accounts.first(where: { $0.recordID == activeRecordID }) {
+                    self.profile = active
+                }
+                self.fetchNames(for: value.accounts)
             }
-            if !items.isEmpty {
-                self.accounts = items
-            }
-            let activeRecordID = value.primary?.account.id.int64 ?? self.context.account.id.int64
-            if let active = self.accounts.first(where: { $0.recordID == activeRecordID }) {
-                self.profile = active
-            }
-            self.fetchNames(for: value.accounts)
         })
     }
 
@@ -83,15 +85,17 @@ final class NoctaAccountsModel: ObservableObject {
                 accounts.append(NoctaProfile(recordID: key, userID: userID, name: "Аккаунт", username: "", unread: 0))
             }
             let disposable = (accountContext.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: accountContext.account.peerId)) |> deliverOnMainQueue).start(next: { [weak self] peer in
-                guard let self, let peer else { return }
-                let title = peer.debugDisplayTitle
-                let username = peer.addressName ?? ""
-                if let index = self.accounts.firstIndex(where: { $0.recordID == key }) {
-                    let old = self.accounts[index]
-                    let updated = NoctaProfile(recordID: old.recordID, userID: old.userID, name: title, username: username, unread: old.unread)
-                    self.accounts[index] = updated
-                    if self.profile.recordID == key {
-                        self.profile = updated
+                MainActor.assumeIsolated {
+                    guard let self, let peer else { return }
+                    let title = peer.debugDisplayTitle
+                    let username = peer.addressName ?? ""
+                    if let index = self.accounts.firstIndex(where: { $0.recordID == key }) {
+                        let old = self.accounts[index]
+                        let updated = NoctaProfile(recordID: old.recordID, userID: old.userID, name: title, username: username, unread: old.unread)
+                        self.accounts[index] = updated
+                        if self.profile.recordID == key {
+                            self.profile = updated
+                        }
                     }
                 }
             })
