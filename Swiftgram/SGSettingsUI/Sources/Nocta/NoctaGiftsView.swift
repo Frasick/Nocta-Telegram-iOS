@@ -29,7 +29,6 @@ struct NoctaGiftsView: View {
                 }
                 .padding(16)
             }
-            .refreshable { await gifts.refresh(force: true) }
         }
         .alert("Nocta", isPresented: Binding(
             get: { message != nil },
