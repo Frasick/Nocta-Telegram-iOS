@@ -4,6 +4,7 @@ import SGSwiftUI
 import TelegramPresentationData
 import UIKit
 
+@MainActor
 public func noctaSettingsController(context: AccountContext) -> ViewController {
     let presentationData = context.sharedContext.currentPresentationData.with { $0 }
     return SGSwiftUIController(
