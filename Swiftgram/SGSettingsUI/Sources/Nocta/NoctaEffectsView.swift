@@ -32,7 +32,7 @@ struct NoctaEffectsView: View {
                             Toggle("Музыка в профиле", isOn: $profileMusic)
                             Toggle("Soundpad", isOn: $soundpad)
                         }
-                        .accentColor(NoctaTheme.accent)
+                        .tint(NoctaTheme.accent)
                     }
 
                     NoctaCard {
