@@ -97,7 +97,7 @@ struct NoctaTranscriptionView: View {
                 }
                 if model.isDownloading {
                     ProgressView(value: model.progress)
-                        .accentColor(NoctaTheme.accent)
+                        .tint(NoctaTheme.accent)
                     HStack {
                         Text("Загрузка модели… \(Int(model.progress * 100))%")
                             .font(.caption)
