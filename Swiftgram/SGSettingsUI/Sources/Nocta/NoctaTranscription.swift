@@ -19,6 +19,15 @@ public enum NoctaTranscriptionError: Error, LocalizedError {
     }
 }
 
+private final class NoctaSpeechRequestBox: @unchecked Sendable {
+    let request: SFSpeechAudioBufferRecognitionRequest
+
+    init(_ request: SFSpeechAudioBufferRecognitionRequest) {
+        self.request = request
+    }
+}
+
+@MainActor
 public final class NoctaTranscriptionService: ObservableObject {
     @Published public private(set) var transcript = ""
     @Published public private(set) var isRecording = false
@@ -31,7 +40,6 @@ public final class NoctaTranscriptionService: ObservableObject {
 
     public init() {}
 
-    @MainActor
     public func start(localeIdentifier: String = "ru-RU") async {
         guard !isRecording else { return }
         transcript = ""
@@ -55,7 +63,9 @@ public final class NoctaTranscriptionService: ObservableObject {
         let request = SFSpeechAudioBufferRecognitionRequest()
         request.shouldReportPartialResults = true
         request.requiresOnDeviceRecognition = true
-        request.addsPunctuation = true
+        if #available(iOS 16.0, *) {
+            request.addsPunctuation = true
+        }
         self.request = request
 
         do {
@@ -65,11 +75,12 @@ public final class NoctaTranscriptionService: ObservableObject {
             try session.setActive(true, options: .notifyOthersOnDeactivation)
             #endif
 
+            let requestBox = NoctaSpeechRequestBox(request)
             let engine = AVAudioEngine()
             let input = engine.inputNode
             let format = input.outputFormat(forBus: 0)
             input.installTap(onBus: 0, bufferSize: 1024, format: format) { buffer, _ in
-                request.append(buffer)
+                requestBox.request.append(buffer)
             }
             engine.prepare()
             try engine.start()
@@ -92,7 +103,6 @@ public final class NoctaTranscriptionService: ObservableObject {
         }
     }
 
-    @MainActor
     public func stop() {
         engine?.stop()
         engine?.inputNode.removeTap(onBus: 0)
