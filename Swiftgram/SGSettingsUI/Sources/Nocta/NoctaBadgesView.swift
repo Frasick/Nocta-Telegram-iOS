@@ -167,48 +167,59 @@ private struct NoctaBadgeEditor: View {
     }
 
     var body: some View {
-        NavigationView {
-            Form {
-                Section(header: Text("Бейдж")) {
-                    TextField("Telegram ID", text: $idText)
-                        .keyboardType(.numberPad)
-                    TextField("Текст", text: $label)
+        ZStack {
+            NoctaBackground()
+            VStack(spacing: 0) {
+                HStack(spacing: 12) {
+                    Button("Отмена") { dismiss() }
+                        .font(.subheadline)
+                        .foregroundStyle(NoctaTheme.muted)
+                    Spacer()
+                    Text("Редактор бейджа")
+                        .font(.headline)
+                        .foregroundStyle(.white)
+                    Spacer()
+                    Button("Готово") { save() }
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(NoctaTheme.accent)
                 }
-                Section(header: Text("Цвет")) {
-                    ForEach(0..<NoctaBadgePresets.all.count, id: \.self) { index in
-                        let item = NoctaBadgePresets.all[index]
-                        Button {
-                            preset = index
-                        } label: {
-                            HStack(spacing: 12) {
-                                Circle()
-                                    .fill(Color(noctaHex: item.background))
-                                    .frame(width: 26, height: 26)
-                                    .overlay(Circle().stroke(Color.white.opacity(0.25), lineWidth: 1))
-                                Text("Пресет \(index + 1)")
-                                    .foregroundStyle(Color.primary)
-                                Spacer()
-                                if preset == index {
-                                    Image(systemName: "checkmark.circle.fill")
-                                        .foregroundStyle(NoctaTheme.accent)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
+                .background(Color.white.opacity(0.04))
+                Divider()
+                    .background(Color.white.opacity(0.08))
+                Form {
+                    Section(header: Text("Бейдж")) {
+                        TextField("Telegram ID", text: $idText)
+                            .keyboardType(.numberPad)
+                        TextField("Текст", text: $label)
+                    }
+                    Section(header: Text("Цвет")) {
+                        ForEach(0..<NoctaBadgePresets.all.count, id: \.self) { index in
+                            let item = NoctaBadgePresets.all[index]
+                            Button {
+                                preset = index
+                            } label: {
+                                HStack(spacing: 12) {
+                                    Circle()
+                                        .fill(Color(noctaHex: item.background))
+                                        .frame(width: 26, height: 26)
+                                        .overlay(Circle().stroke(Color.white.opacity(0.25), lineWidth: 1))
+                                    Text("Пресет \(index + 1)")
+                                        .foregroundStyle(Color.primary)
+                                    Spacer()
+                                    if preset == index {
+                                        Image(systemName: "checkmark.circle.fill")
+                                            .foregroundStyle(NoctaTheme.accent)
+                                    }
                                 }
                             }
                         }
                     }
                 }
             }
-            .navigationTitle("Редактор бейджа")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Отмена") { dismiss() }
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Готово") { save() }
-                }
-            }
         }
-        .navigationViewStyle(StackNavigationViewStyle())
+        .preferredColorScheme(.dark)
     }
 
     private func save() {
