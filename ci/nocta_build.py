@@ -84,6 +84,8 @@ def build(source, output, env):
     build_input.mkdir(exist_ok=True)
     config_path = build_input / 'nocta-ci-configuration.json'
     config = json.loads((source / 'build-system/appstore-configuration.json').read_text(encoding='utf-8'))
+    # Unsigned/re-signed IPAs have no iCloud/CloudKit entitlement; CKContainer.default() traps with brk 1 at launch.
+    config['enable_icloud'] = False
     config_path.write_text(json.dumps(config, indent=2) + '\n', encoding='utf-8')
     config_path.chmod(0o600)
 
