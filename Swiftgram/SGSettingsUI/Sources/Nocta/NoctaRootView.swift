@@ -141,7 +141,7 @@ struct NoctaRootView: View {
             accounts.start()
             runtime.applyProfile(accounts.profile)
         }
-        .onChange(of: accounts.profile) { profile in
+        .onReceive(accounts.$profile) { profile in
             runtime.applyProfile(profile)
         }
         .sheet(item: $page) { page in
@@ -431,19 +431,28 @@ struct NoctaSheetContainer<Content: View>: View {
     }
 
     var body: some View {
-        NavigationView {
-            ZStack {
-                NoctaBackground()
-                content
-            }
-            .navigationTitle(title)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
+        ZStack {
+            NoctaBackground()
+            VStack(spacing: 0) {
+                HStack(spacing: 12) {
+                    Text(title)
+                        .font(.headline)
+                        .foregroundStyle(.white)
+                        .lineLimit(1)
+                    Spacer()
                     Button("Готово", action: onClose)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(NoctaTheme.accent)
+                        .buttonStyle(.plain)
                 }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
+                .background(Color.white.opacity(0.04))
+                Divider()
+                    .background(Color.white.opacity(0.08))
+                content
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
-        .navigationViewStyle(StackNavigationViewStyle())
     }
 }
