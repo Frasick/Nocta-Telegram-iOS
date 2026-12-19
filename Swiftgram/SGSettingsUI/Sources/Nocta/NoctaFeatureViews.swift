@@ -25,7 +25,7 @@ struct NoctaGhostView: View {
                             Divider().background(Color.white.opacity(0.08))
                             Toggle("Не показывать прочтения", isOn: $hideReads)
                         }
-                        .accentColor(NoctaTheme.accent)
+                        .tint(NoctaTheme.accent)
                     }
                     NoctaCard {
                         Text("Настройки применяются к исходящей активности. Входящие сообщения и уведомления продолжают работать как обычно.")
@@ -61,7 +61,7 @@ struct NoctaDeletedMessagesView: View {
                     NoctaCard {
                         VStack(alignment: .leading, spacing: 14) {
                             Toggle("Показывать удалённые сообщения", isOn: $showDeleted)
-                                .accentColor(NoctaTheme.accent)
+                                .tint(NoctaTheme.accent)
                             Text("Сохранение всегда включено. Переключатель отвечает только за показ в чатах.")
                                 .font(.caption)
                                 .foregroundStyle(NoctaTheme.muted)
@@ -130,7 +130,7 @@ struct NoctaOneSoundView: View {
                     NoctaCard {
                         VStack(alignment: .leading, spacing: 14) {
                             Toggle("Включить один звук на чат", isOn: $enabled)
-                                .accentColor(NoctaTheme.accent)
+                                .tint(NoctaTheme.accent)
                             if enabled {
                                 Divider().background(Color.white.opacity(0.08))
                                 Picker("Звук", selection: $style) {
@@ -171,7 +171,7 @@ struct NoctaSearchHistoryView: View {
                     NoctaCard {
                         VStack(alignment: .leading, spacing: 14) {
                             Toggle("Сохранять историю поиска", isOn: $enabled)
-                                .accentColor(NoctaTheme.accent)
+                                .tint(NoctaTheme.accent)
                             HStack {
                                 Text("Записей в истории: \(count)")
                                     .font(.subheadline)
@@ -275,7 +275,7 @@ struct NoctaStudioView: View {
                                         .foregroundStyle(NoctaTheme.muted)
                                 }
                                 Slider(value: $radius, in: 8...30, step: 1)
-                                    .accentColor(NoctaTheme.accent)
+                                    .tint(NoctaTheme.accent)
                             }
                         }
                     }
@@ -430,7 +430,7 @@ struct NoctaProxyView: View {
                     NoctaCard {
                         VStack(alignment: .leading, spacing: 14) {
                             Toggle("Включить обход ограничений", isOn: $enabled)
-                                .accentColor(NoctaTheme.accent)
+                                .tint(NoctaTheme.accent)
                             HStack(spacing: 10) {
                                 Circle()
                                     .fill(enabled ? Color.green : Color.gray)
@@ -503,7 +503,7 @@ struct NoctaBotView: View {
                     NoctaCard {
                         VStack(alignment: .leading, spacing: 12) {
                             Toggle("Включить бота", isOn: $enabled)
-                                .accentColor(NoctaTheme.accent)
+                                .tint(NoctaTheme.accent)
                             SecureField("Токен Telegram-бота", text: $token)
                                 .textInputAutocapitalization(.never)
                                 .autocorrectionDisabled()
@@ -628,7 +628,7 @@ struct NoctaLogsView: View {
                     NoctaCard {
                         VStack(alignment: .leading, spacing: 14) {
                             Toggle("Логи включены", isOn: $loggingEnabled)
-                                .accentColor(NoctaTheme.accent)
+                                .tint(NoctaTheme.accent)
                             Text(runtime.diagnosticsText)
                                 .font(.caption.monospaced())
                                 .textSelection(.enabled)
