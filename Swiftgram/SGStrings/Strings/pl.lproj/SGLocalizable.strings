@@ -11,7 +11,7 @@
 /* Do not translate */
 "Settings.Folders.BottomTabStyle.ios" = "iOS";
 /* Do not translate */
-"Settings.Folders.BottomTabStyle.telegram" = "Telegram";
+"Settings.Folders.BottomTabStyle.telegram" = "Nocta";
 /* Example: Hide "All Chats" */
 "Settings.Folders.AllChatsHidden" = "Ukryj \"%@\"";
 "Settings.Folders.RememberLast" = "Otwórz ostatni folder";
@@ -82,8 +82,8 @@
 "Common.NoTelegramPremiumNeeded" = "Nie **potrzebujesz** %@!";
 "Common.RestartRequired" = "Wymagany restart";
 "Common.RestartNow" = "Uruchom teraz ponownie";
-"Common.OpenTelegram" = "Otwórz Telegram";
-"Common.UseTelegramForPremium" = "Aby otrzymać Telegram Premium, musisz skorzystać z oficjalnej aplikacji Telegram. Po uzyskaniu Telegram Premium wszystkie jego funkcje staną się dostępne w Nocta.";
+"Common.OpenTelegram" = "Otwórz Nocta";
+"Common.UseTelegramForPremium" = "Aby otrzymać Nocta Premium, musisz skorzystać z oficjalnej aplikacji Nocta. Po uzyskaniu Nocta Premium wszystkie jego funkcje staną się dostępne w Nocta.";
 "Common.UpdateOS" = "Wymagana aktualizacja iOS";
 
 "Message.HoldToShowOrReport" = "Przytrzymaj, aby Pokazać lub Zgłosić.";
@@ -178,7 +178,7 @@
 "SessionBackup.DeleteSingle.Text" = "%@ sesja zostanie usunięta z pęku kluczy.\n\nKonto nie zostanie wylogowane ze Nocta.";
 "SessionBackup.RemoveFromApp.Title" = "Usunąć konto z aplikacji?";
 "SessionBackup.RemoveFromApp.Text" = "%@ sesja ZOSTANIE USUNIĘTA ze Nocta! Sesja pozostanie aktywna, więc możesz ją później przywrócić.";
-"SessionBackup.Notice" = "Sesje są szyfrowane i przechowywane w pęku kluczy urządzenia. Sesje nigdy nie opuszczają urządzenia.\n\nWAŻNE: Aby przywrócić sesje na nowym urządzeniu lub po zresetowaniu systemu operacyjnego, MUSISZ włączyć szyfrowane kopie zapasowe, w przeciwnym razie pęk kluczy nie zostanie przeniesiony.\n\nUWAGA: Sesje mogą zostać unieważnione przez Telegram lub z innego urządzenia.";
+"SessionBackup.Notice" = "Sesje są szyfrowane i przechowywane w pęku kluczy urządzenia. Sesje nigdy nie opuszczają urządzenia.\n\nWAŻNE: Aby przywrócić sesje na nowym urządzeniu lub po zresetowaniu systemu operacyjnego, MUSISZ włączyć szyfrowane kopie zapasowe, w przeciwnym razie pęk kluczy nie zostanie przeniesiony.\n\nUWAGA: Sesje mogą zostać unieważnione przez Nocta lub z innego urządzenia.";
 
 "MessageFilter.Title" = "Filtr wiadomości";
 "MessageFilter.SubTitle" = "Usuń elementy rozpraszające uwagę i zmniejsz widoczność wiadomości zawierających poniższe słowa kluczowe.\nW słowach kluczowych rozróżniana jest wielkość liter.";
@@ -201,7 +201,7 @@
 
 "PayWall.SessionBackup.Title" = "Kopia zapasowa sesji";
 "PayWall.SessionBackup.Notice" = "Przywróć sesje z zaszyfrowanej lokalnej kopii zapasowej pęku kluczy Apple.";
-"PayWall.SessionBackup.Description" = "Zmiana urządzenia lub usunięcie Noctaa nie jest już problemem. Przywróć wszystkie sesje, które są nadal aktywne na serwerach Telegrama.";
+"PayWall.SessionBackup.Description" = "Zmiana urządzenia lub usunięcie Noctaa nie jest już problemem. Przywróć wszystkie sesje, które są nadal aktywne na serwerach Noctaa.";
 
 "PayWall.MessageFilter.Title" = "Filtr wiadomości";
 "PayWall.MessageFilter.Notice" = "Zmniejsz widoczność SPAM-u, promocji i irytujących wiadomości.";
@@ -219,7 +219,7 @@
 "PayWall.AppIcons.Notice" = "Dostosuj wygląd Nocta na ekranie głównym.";
 
 "PayWall.About.Title" = "O Nocta Pro";
-"PayWall.About.Notice" = "Bezpłatna wersja Nocta oferuje dziesiątki funkcji i ulepszeń w stosunku do aplikacji Telegram. Innowacje i synchronizacja Nocta z miesięcznymi aktualizacjami Telegram to ogromny wysiłek, który wymaga dużo czasu i drogiego sprzętu.\n\nNocta to aplikacja typu open source, która szanuje twoją prywatność i nie przeszkadza ci reklamami. Subskrybując Nocta Pro uzyskujesz dostęp do ekskluzywnych funkcji i wspierasz niezależnego programistę.";
+"PayWall.About.Notice" = "Bezpłatna wersja Nocta oferuje dziesiątki funkcji i ulepszeń w stosunku do aplikacji Nocta. Innowacje i synchronizacja Nocta z miesięcznymi aktualizacjami Nocta to ogromny wysiłek, który wymaga dużo czasu i drogiego sprzętu.\n\nNocta to aplikacja typu open source, która szanuje twoją prywatność i nie przeszkadza ci reklamami. Subskrybując Nocta Pro uzyskujesz dostęp do ekskluzywnych funkcji i wspierasz niezależnego programistę.";
 /* DO NOT TRANSLATE */
 "PayWall.About.Signature" = "@Kylmakalle";
 /* DO NOT TRANSLATE */

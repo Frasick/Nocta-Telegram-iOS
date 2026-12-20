@@ -68,6 +68,7 @@ import WalletSendScreen
 import PasscodeCore
 import LiquidGlassShapes
 import MTProtoRustEngine
+import Darwin
 
 #if DEBUG
 import AlertComponent
@@ -81,6 +82,174 @@ private func isTonTransferUrl(_ url: URL) -> Bool {
 }
 
 private var testIsLaunched = false
+
+
+// MARK: - Nocta crash reporting
+
+@_silgen_name("backtrace")
+private func noctaBacktrace(_ buffer: UnsafeMutablePointer<UnsafeMutableRawPointer?>, _ size: Int32) -> Int32
+
+@_silgen_name("backtrace_symbols_fd")
+private func noctaBacktraceSymbolsFd(_ buffer: UnsafeMutablePointer<UnsafeMutableRawPointer?>, _ size: Int32, _ fd: Int32)
+
+private var noctaCrashLogFD: Int32 = -1
+private var noctaCrashReportWindow: UIWindow?
+
+private let noctaStageBuffer: UnsafeMutablePointer<CChar> = {
+    let pointer = UnsafeMutablePointer<CChar>.allocate(capacity: 256)
+    pointer.initialize(repeating: 0, count: 256)
+    return pointer
+}()
+
+private let noctaCrashFrames: UnsafeMutablePointer<UnsafeMutableRawPointer?> = {
+    let pointer = UnsafeMutablePointer<UnsafeMutableRawPointer?>.allocate(capacity: 64)
+    pointer.initialize(repeating: nil, count: 64)
+    return pointer
+}()
+
+private func noctaCrashLogURL() -> URL? {
+    let fileManager = FileManager.default
+    guard let baseURL = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else {
+        return nil
+    }
+    try? fileManager.createDirectory(at: baseURL, withIntermediateDirectories: true, attributes: nil)
+    return baseURL.appendingPathComponent("NoctaLastCrash.log")
+}
+
+private func noctaWriteFD(_ fd: Int32, _ string: String) {
+    guard fd >= 0 else {
+        return
+    }
+    string.withCString { pointer in
+        _ = write(fd, pointer, strlen(pointer))
+    }
+}
+
+private func noctaUpdateStage(_ stage: String) {
+    UserDefaults.standard.set(stage, forKey: "NoctaLastLaunchStage")
+    UserDefaults.standard.synchronize()
+    stage.withCString { pointer in
+        _ = strlcpy(noctaStageBuffer, pointer, 256)
+    }
+}
+
+private let noctaSignalHandler: @convention(c) (Int32) -> Void = { signalNumber in
+    let fd = noctaCrashLogFD
+    if fd >= 0 {
+        let header = "\n=== Nocta crash (signal) ===\nstage: "
+        header.withCString { pointer in
+            _ = write(fd, pointer, strlen(pointer))
+        }
+        _ = write(fd, noctaStageBuffer, strlen(noctaStageBuffer))
+        let newline = "\n"
+        newline.withCString { pointer in
+            _ = write(fd, pointer, 1)
+        }
+        let count = noctaBacktrace(noctaCrashFrames, 64)
+        if count > 0 {
+            noctaBacktraceSymbolsFd(noctaCrashFrames, count, fd)
+        }
+        fsync(fd)
+    }
+    signal(signalNumber, SIG_DFL)
+    raise(signalNumber)
+}
+
+private func noctaExceptionHandler(_ exception: NSException) {
+    NSLog("[SG.Crash] Uncaught NSException: %@ / %@", exception.name.rawValue, exception.reason ?? "unknown")
+    let fd = noctaCrashLogFD
+    let text = "\n=== Nocta crash (NSException) ===\nname: \(exception.name.rawValue)\nreason: \(exception.reason ?? "unknown")\nstage: \(String(cString: noctaStageBuffer))\n\(exception.callStackSymbols.joined(separator: "\n"))\n"
+    noctaWriteFD(fd, text)
+    if fd >= 0 {
+        fsync(fd)
+    }
+}
+
+private func noctaInstallCrashHandlers() {
+    if noctaCrashLogFD >= 0 {
+        return
+    }
+    if let url = noctaCrashLogURL() {
+        noctaCrashLogFD = open(url.path, O_WRONLY | O_CREAT | O_TRUNC | O_APPEND, 0o644)
+    }
+    noctaUpdateStage("installCrashHandlers")
+    NSSetUncaughtExceptionHandler { exception in
+        noctaExceptionHandler(exception)
+    }
+    for signalNumber in [SIGABRT, SIGSEGV, SIGBUS, SIGILL, SIGFPE, SIGTRAP] {
+        signal(signalNumber, noctaSignalHandler)
+    }
+}
+
+private final class NoctaCrashReportController: UIViewController {
+    private let report: String
+
+    init(report: String) {
+        self.report = report
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        self.view.backgroundColor = UIColor.black
+
+        let textView = UITextView()
+        textView.translatesAutoresizingMaskIntoConstraints = false
+        textView.backgroundColor = UIColor.black
+        textView.textColor = UIColor.white
+        textView.font = UIFont(name: "Menlo", size: 11) ?? UIFont.systemFont(ofSize: 11)
+        textView.isEditable = false
+        textView.alwaysBounceVertical = true
+        textView.text = "Nocta: прошлый запуск завершился с ошибкой.\n\n" + self.report
+        self.view.addSubview(textView)
+
+        let button = UIButton(type: .system)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        button.setTitle("Продолжить", for: .normal)
+        button.setTitleColor(UIColor.white, for: .normal)
+        button.titleLabel?.font = UIFont.systemFont(ofSize: 17.0, weight: .semibold)
+        button.backgroundColor = UIColor(white: 0.18, alpha: 1.0)
+        button.layer.cornerRadius = 14.0
+        button.addTarget(self, action: #selector(self.continueTapped), for: .touchUpInside)
+        self.view.addSubview(button)
+
+        NSLayoutConstraint.activate([
+            textView.topAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.topAnchor, constant: 8.0),
+            textView.leadingAnchor.constraint(equalTo: self.view.leadingAnchor, constant: 12.0),
+            textView.trailingAnchor.constraint(equalTo: self.view.trailingAnchor, constant: -12.0),
+            textView.bottomAnchor.constraint(equalTo: button.topAnchor, constant: -12.0),
+            button.leadingAnchor.constraint(equalTo: self.view.leadingAnchor, constant: 20.0),
+            button.trailingAnchor.constraint(equalTo: self.view.trailingAnchor, constant: -20.0),
+            button.heightAnchor.constraint(equalToConstant: 50.0),
+            button.bottomAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.bottomAnchor, constant: -16.0)
+        ])
+    }
+
+    @objc private func continueTapped() {
+        if let url = noctaCrashLogURL() {
+            try? FileManager.default.removeItem(at: url)
+        }
+        exit(0)
+    }
+}
+
+private func noctaShowPreviousCrashReportIfNeeded() -> Bool {
+    guard let url = noctaCrashLogURL(), let data = try? Data(contentsOf: url), let text = String(data: data, encoding: .utf8), !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+        return false
+    }
+    let window = UIWindow(frame: UIScreen.main.bounds)
+    window.backgroundColor = UIColor.black
+    window.rootViewController = NoctaCrashReportController(report: text)
+    window.windowLevel = UIWindow.Level(rawValue: UIWindow.Level.alert.rawValue + 1.0)
+    noctaCrashReportWindow = window
+    window.makeKeyAndVisible()
+    return true
+}
+
 
 private func isKeyboardWindow(window: NSObject) -> Bool {
     let typeName = NSStringFromClass(type(of: window))
@@ -365,6 +534,11 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
         precondition(!testIsLaunched)
         testIsLaunched = true
         NSLog("[SG.Launch] didFinishLaunching") // MARK: Swiftgram
+        if noctaShowPreviousCrashReportIfNeeded() {
+            return true
+        }
+        noctaInstallCrashHandlers()
+        noctaUpdateStage("didFinishLaunching")
         
         let _ = voipTokenPromise.get().start(next: { token in
             self.voipDeviceToken.set(.single(token))
@@ -463,6 +637,7 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
         self.nativeWindow = window
         // MARK: Swiftgram
         NSLog("[SG.Launch] Window created; checking recovery settings")
+        noctaUpdateStage("windowCreated")
         let sgPresentRecovery: SGResetPresenter = { [weak window] controller, completion in
             window?.rootViewController?.present(controller, animated: false, completion: completion)
         }
@@ -475,6 +650,7 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
         NSLog("[SG.Launch] Starting crash collector")
         CrashReportCollector.shared.start()
         NSLog("[SG.Launch] Starting normal initialization")
+        noctaUpdateStage("normalInitialization")
         //
         
         hostView.containerView.layer.addSublayer(MetalEngine.shared.rootLayer)
@@ -597,9 +773,13 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
         let baseAppBundleId = Bundle.main.bundleIdentifier!
         let appGroupName = "group.\(baseAppBundleId)"
         NSLog("[SG.Launch] Configuring passcode environment") // MARK: Swiftgram
-        try! PasscodeEnvironment.shared.configure(PasscodeConfiguration(appGroupIdentifier: appGroupName, processRole: .mainApp, biometricKeychainService: walletBiometricKeychainService), privateAccessGroup: {
-            BuildConfig.keychainAccessGroup(baseAppBundleId: baseAppBundleId)
-        })
+        do {
+            try PasscodeEnvironment.shared.configure(PasscodeConfiguration(appGroupIdentifier: appGroupName, processRole: .mainApp, biometricKeychainService: walletBiometricKeychainService), privateAccessGroup: {
+                BuildConfig.keychainAccessGroup(baseAppBundleId: baseAppBundleId)
+            })
+        } catch {
+            NSLog("[SG.Launch] Passcode configuration failed: \(error)")
+        }
         NSLog("[SG.Launch] Resolving app-group container") // MARK: Swiftgram
         let maybeAppGroupUrl = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupName)
         NSLog("[SG.Launch] App-group container resolved: \(maybeAppGroupUrl != nil)") // MARK: Swiftgram
@@ -1132,6 +1312,7 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
         })
         
         NSLog("[SG.Launch] Scheduling account-manager initialization") // MARK: Swiftgram
+        noctaUpdateStage("creatingAccountManager")
         let accountManager: AccountManager<TelegramAccountManagerTypes> = setupAccountManager(basePath: rootPath + "/accounts-metadata", isTemporary: false, isReadOnly: false, useCaches: true, removeDatabaseOnError: true, resetLocalSecrets: {
             try resetWalletLocalSecrets()
         })
@@ -1185,6 +1366,7 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
         NSLog("[SG.Launch] Waiting for initial account records (synchronous)") // MARK: Swiftgram
         self.accountManagerState = extractAccountManagerState(records: accountManager._internalAccountRecordsSync())
         NSLog("[SG.Launch] Initial account records loaded") // MARK: Swiftgram
+        noctaUpdateStage("accountRecordsLoaded")
         let _ = (accountManager.accountRecords()
         |> deliverOnMainQueue).start(next: { view in
             self.accountManagerState = extractAccountManagerState(records: view)
@@ -1204,6 +1386,7 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
         |> deliverOnMainQueue
         |> mapToSignal { [self] accountManager, initialPresentationDataAndSettings -> Signal<(SharedApplicationContext, LoggingSettings), NoError> in
             NSLog("[SG.Launch] Initial presentation settings loaded") // MARK: Swiftgram
+            noctaUpdateStage("presentationSettingsLoaded")
             self.mainWindow?.hostView.containerView.backgroundColor =  initialPresentationDataAndSettings.presentationData.theme.chatList.backgroundColor
             
             let legacyBasePath = appGroupUrl.path
@@ -1214,6 +1397,8 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
             })
             
             var setPresentationCall: ((PresentationCall?) -> Void)?
+            noctaUpdateStage("creatingSharedContext")
+            NSLog("[SG.Launch] Creating SharedAccountContextImpl")
             let sharedContext = SharedAccountContextImpl(mainWindow: self.mainWindow, sharedContainerPath: legacyBasePath, basePath: rootPath, encryptionParameters: encryptionParameters, accountManager: accountManager, appLockContext: appLockContext, notificationController: nil, applicationBindings: applicationBindings, initialPresentationDataAndSettings: initialPresentationDataAndSettings, networkArguments: networkArguments, hasInAppPurchases: buildConfig.isAppStoreBuild && buildConfig.apiId == 1, rootPath: rootPath, legacyBasePath: legacyBasePath, apsNotificationToken: self.notificationTokenPromise.get() |> map(Optional.init), voipNotificationToken: self.voipTokenPromise.get() |> map(Optional.init), firebaseSecretStream: self.firebaseSecretStream.get(), setNotificationCall: { call in
                 setPresentationCall?(call)
             }, navigateToChat: { accountId, peerId, messageId, alwaysKeepMessageId in
@@ -1571,6 +1756,8 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
             }
             
             Logger.shared.log("App \(self.episodeId)", "received auth context \(String(describing: context)) account \(String(describing: context?.account.id)) network \(String(describing: network))")
+            NSLog("[SG.Launch] Auth context received")
+            noctaUpdateStage("authContextReceived")
             
             if let authContextValue = self.authContextValue {
                 authContextValue.account.shouldBeServiceTaskMaster.set(.single(.never))
@@ -1616,6 +1803,8 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
                 |> take(1)
                 |> deliverOnMainQueue).start(next: { _ in
                     progressDisposable.dispose()
+                    NSLog("[SG.Launch] Presenting auth rootController")
+                    noctaUpdateStage("presentingAuthRoot")
                     self.mainWindow.present(context.rootController, on: .root)
                 }))
             } else {
@@ -1626,7 +1815,10 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
         
         // MARK: Swiftgram
         if #available(iOS 13.0, *) {
+            NSLog("[SG.Launch] setupIAP starting")
+            noctaUpdateStage("setupIAP")
             self.setupIAP()
+            NSLog("[SG.Launch] setupIAP finished")
         }
         //
 

@@ -14,7 +14,7 @@
 /* Do not translate */
 "Settings.Folders.BottomTabStyle.ios" = "iOS";
 /* Do not translate */
-"Settings.Folders.BottomTabStyle.telegram" = "Telegram";
+"Settings.Folders.BottomTabStyle.telegram" = "Nocta";
 /* Example: Hide "All Chats" */
 "Settings.Folders.AllChatsHidden" = "Скрыть \"%@\"";
 "Settings.Folders.RememberLast" = "Открывать последнюю папку";
@@ -40,7 +40,7 @@
 "Settings.Translation.QuickTranslateButton" = "Кнопка быстрого перевода";
 "Settings.Translation.Backend" = "Сервис";
 /* Do not translate */
-"Settings.Translation.Backend.default" = "Telegram";
+"Settings.Translation.Backend.default" = "Nocta";
 /* Do not translate */
 "Settings.Translation.Backend.gtranslate" = "GTranslate";
 "Settings.Translation.Backend.system" = "Система";
@@ -49,7 +49,7 @@
 "Settings.Transcription.Header" = "ГОЛОС В ТЕКСТ";
 "Settings.Transcription.Backend" = "Сервис";
 /* Do not translate */
-"Settings.Transcription.Backend.default" = "Telegram";
+"Settings.Transcription.Backend.default" = "Nocta";
 /* Do not translate */
 "Settings.Transcription.Backend.apple" = "Apple";
 "Settings.Transcription.Backend.Notice" = "Nocta будет использовать %@, если выбранный сервис транскрипции недоступен.";
@@ -100,8 +100,8 @@
 "Common.NoTelegramPremiumNeeded" = "Вам **не нужен** %@!";
 "Common.RestartRequired" = "Необходим перезапуск";
 "Common.RestartNow" = "Перезапустить Сейчас";
-"Common.OpenTelegram" = "Открыть Telegram";
-"Common.UseTelegramForPremium" = "Обратите внимание, что для получения Telegram Premium, вы должны использовать официальное приложение Telegram. Как только вы получите Telegram Premium, все его функции станут доступны в Nocta.";
+"Common.OpenTelegram" = "Открыть Nocta";
+"Common.UseTelegramForPremium" = "Обратите внимание, что для получения Nocta Premium, вы должны использовать официальное приложение Nocta. Как только вы получите Nocta Premium, все его функции станут доступны в Nocta.";
 "Common.UpdateOS" = "Требуется обновление iOS";
 "Common.KnowWhatYouDo" = "Пожалуйста, меняйте эти настройки только если вы знаете, что они делают.";
 
@@ -153,7 +153,7 @@
 "Chat.ID" = "id";
 "Chat.ID.Copy" = "Копировать ID";
 "Chat.ID.Copied" = "ID скопировано";
-"Chat.DataCenter.LearnMore" = "Подробнее о Датацентрах Telegram";
+"Chat.DataCenter.LearnMore" = "Подробнее о Датацентрах Nocta";
 
 "Settings.messageDoubleTapActionOutgoingEdit" = "Редактирование двойным тапом";
 
@@ -198,10 +198,10 @@
 "SessionBackup.DeleteSingle.Text" = "%@ сессия будет удалена из Keychain.\n\nАккаунт не будет разлогинен из Nocta.";
 "SessionBackup.RemoveFromApp.Title" = "Удалить аккаунт из приложения?";
 "SessionBackup.RemoveFromApp.Text" = "%@ сессия БУДЕТ УДАЛЕНА из Nocta! Сессия останется активной, чтобы вы могли восстановить ее позже.";
-"SessionBackup.Notice" = "Сессии шифруются и хранятся в Keychain устройства. Сессии никогда не покидают ваше устройство.\n\nВАЖНО: Чтобы восстановить сессии на новом устройстве или после сброса системы, ОБЯЗАТЕЛЬНО включите шифрование резервных копий ОС, иначе Keychain будет утерян при восстановлении.\n\nПРИМЕЧАНИЕ: Сессии всё ещё могут быть разлогинены самим Telegram или с другого устройства.";
+"SessionBackup.Notice" = "Сессии шифруются и хранятся в Keychain устройства. Сессии никогда не покидают ваше устройство.\n\nВАЖНО: Чтобы восстановить сессии на новом устройстве или после сброса системы, ОБЯЗАТЕЛЬНО включите шифрование резервных копий ОС, иначе Keychain будет утерян при восстановлении.\n\nПРИМЕЧАНИЕ: Сессии всё ещё могут быть разлогинены самим Nocta или с другого устройства.";
 
-"AuthorizationError.Notice" = "Telegram разлогинил текущую сессию.";
-"AuthorizationError.PossibleReasons" = "Telegram не сообщает причину, но это могло произойти из-за частой смены IP/VPN или завершения сессии с другого устройства.";
+"AuthorizationError.Notice" = "Nocta разлогинил текущую сессию.";
+"AuthorizationError.PossibleReasons" = "Nocta не сообщает причину, но это могло произойти из-за частой смены IP/VPN или завершения сессии с другого устройства.";
 
 "MessageFilter.Title" = "Фильтр сообщений";
 "MessageFilter.SubTitle" = "Убирает отвлекающие факторы и уменьшает видимость сообщений, содержащих ключевые слова ниже.\nКлючевые слова чувствительны к регистру.";
@@ -224,7 +224,7 @@
 
 "PayWall.SessionBackup.Title" = "Бэкап Аккаунтов";
 "PayWall.SessionBackup.Notice" = "Вход в аккаунты без кода, даже после переустановки. Безопасное хранение в Keychain на устройстве.";
-"PayWall.SessionBackup.Description" = "Смена устройства или удаление Nocta больше не проблема. Восстановите все ваши Сессии, которые активны на серверах Telegram.";
+"PayWall.SessionBackup.Description" = "Смена устройства или удаление Nocta больше не проблема. Восстановите все ваши Сессии, которые активны на серверах Nocta.";
 
 "PayWall.MessageFilter.Title" = "Фильтр сообщений";
 "PayWall.MessageFilter.Notice" = "Уменьшает видимость навязчивых сообщений со СПАМом или рекламой.";
@@ -242,7 +242,7 @@
 "PayWall.AppIcons.Notice" = "Настройка внешнего вида Nocta на главном экране.";
 
 "PayWall.About.Title" = "О Nocta Pro";
-"PayWall.About.Notice" = "Бесплатная версия Nocta предлагает десятки функций и улучшений по сравнению с приложением Telegram. Новые функции и синхронизация Nocta с ежемесячными обновлениями Telegram — это огромные усилия, требующие много времени и дорогой техники.\n\nNocta — это приложение с открытым исходным кодом, которое уважает вашу конфиденциальность и не беспокоит вас рекламой. Подписываясь на Nocta Pro, вы получаете доступ к эксклюзивным функциям и поддерживаете независимого разработчика.";
+"PayWall.About.Notice" = "Бесплатная версия Nocta предлагает десятки функций и улучшений по сравнению с приложением Nocta. Новые функции и синхронизация Nocta с ежемесячными обновлениями Nocta — это огромные усилия, требующие много времени и дорогой техники.\n\nNocta — это приложение с открытым исходным кодом, которое уважает вашу конфиденциальность и не беспокоит вас рекламой. Подписываясь на Nocta Pro, вы получаете доступ к эксклюзивным функциям и поддерживаете независимого разработчика.";
 /* DO NOT TRANSLATE */
 "PayWall.About.Signature" = "@Kylmakalle";
 /* DO NOT TRANSLATE */

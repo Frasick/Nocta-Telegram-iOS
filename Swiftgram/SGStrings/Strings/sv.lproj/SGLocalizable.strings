@@ -11,7 +11,7 @@
 /* Do not translate */
 "Settings.Folders.BottomTabStyle.ios" = "iOS";
 /* Do not translate */
-"Settings.Folders.BottomTabStyle.telegram" = "Telegram";
+"Settings.Folders.BottomTabStyle.telegram" = "Nocta";
 /* Example: Hide "All Chats" */
 "Settings.Folders.AllChatsHidden" = "Dölj \"%@\"";
 "Settings.Folders.RememberLast" = "Öppna senaste mapp";
@@ -82,8 +82,8 @@
 "Common.NoTelegramPremiumNeeded" = "Du **behöver inte** %@!";
 "Common.RestartRequired" = "Omstart krävs";
 "Common.RestartNow" = "Starta om Nu";
-"Common.OpenTelegram" = "Öppna Telegram";
-"Common.UseTelegramForPremium" = "Observera att för att få Telegram Premium måste du använda den officiella Telegram-appen. När du har fått Telegram Premium, kommer alla dess funktioner att bli tillgängliga i Nocta.";
+"Common.OpenTelegram" = "Öppna Nocta";
+"Common.UseTelegramForPremium" = "Observera att för att få Nocta Premium måste du använda den officiella Nocta-appen. När du har fått Nocta Premium, kommer alla dess funktioner att bli tillgängliga i Nocta.";
 
 "Message.HoldToShowOrReport" = "Håll in för att Visa eller Rapportera.";
 

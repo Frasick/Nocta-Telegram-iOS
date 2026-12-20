@@ -83,7 +83,7 @@
 "Common.RestartRequired" = "נדרש הפעלה מחדש";
 "Common.RestartNow" = "הפעל מחדש עכשיו";
 "Common.OpenTelegram" = "פתח טלגרם";
-"Common.UseTelegramForPremium" = "שים לב כי כדי לקבל Telegram Premium, עליך להשתמש באפליקציית Telegram הרשמית. לאחר שקיבלת טלגרם פרימיום, כל התכונות שלו יהיו זמינות ב־Nocta.";
+"Common.UseTelegramForPremium" = "שים לב כי כדי לקבל Nocta Premium, עליך להשתמש באפליקציית Nocta הרשמית. לאחר שקיבלת טלגרם פרימיום, כל התכונות שלו יהיו זמינות ב־Nocta.";
 
 "Message.HoldToShowOrReport" = "החזק כדי להציג או לדווח.";
 

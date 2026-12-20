@@ -11,7 +11,7 @@
 /* Do not translate */
 "Settings.Folders.BottomTabStyle.ios" = "iPhone";
 /* Do not translate */
-"Settings.Folders.BottomTabStyle.telegram" = "Telegram";
+"Settings.Folders.BottomTabStyle.telegram" = "Nocta";
 /* Example: Hide "All Chats" */
 "Settings.Folders.AllChatsHidden" = "\"%@\"ni yashirish";
 "Settings.Folders.RememberLast" = "Oxirgi Jildni ochish";
@@ -82,8 +82,8 @@
 "Common.NoTelegramPremiumNeeded" = "Sizga %@ kerak emas!";
 "Common.RestartRequired" = "Qayta ishga tushirish lozim";
 "Common.RestartNow" = "Hozir qayta ishlash";
-"Common.OpenTelegram" = "Telegramni ochish";
-"Common.UseTelegramForPremium" = "Iltimos, Telegram Premiumni olish uchun rasmiy Telegram ilovasidan foydalaning. Telegram Premiumni olinganidan so'ng, barcha xususiyatlar Nocta da mavjud bo'ladi.";
+"Common.OpenTelegram" = "Noctani ochish";
+"Common.UseTelegramForPremium" = "Iltimos, Nocta Premiumni olish uchun rasmiy Nocta ilovasidan foydalaning. Nocta Premiumni olinganidan so'ng, barcha xususiyatlar Nocta da mavjud bo'ladi.";
 
 "Message.HoldToShowOrReport" = "Ko'rsatish yoki hisobga olish uchun tuting.";
 

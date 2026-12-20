@@ -29,8 +29,13 @@ GLuint setup_texture(NSString *fileName, UIColor *color)
     
     // 3
     if ([fileName isEqualToString:@"telegram_sphere.png"]) {
-        CGContextSetFillColorWithColor(spriteContext, color.CGColor);
-        CGContextFillRect(spriteContext, CGRectMake(0, 0, width, height));
+        // Nocta: draw the moon app icon as a rounded square, preserving its own colors.
+        CGContextClearRect(spriteContext, CGRectMake(0, 0, width, height));
+        CGFloat cornerRadius = (CGFloat)width * 0.2237;
+        CGPathRef roundedPath = CGPathCreateWithRoundedRect(CGRectMake(0, 0, width, height), cornerRadius, cornerRadius, NULL);
+        CGContextAddPath(spriteContext, roundedPath);
+        CGContextClip(spriteContext);
+        CGPathRelease(roundedPath);
     }
     CGContextDrawImage(spriteContext, CGRectMake(0, 0, width, height), spriteImage);
     

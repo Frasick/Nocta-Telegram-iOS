@@ -120,14 +120,14 @@ struct NoctaRootView: View {
                     NoctaMenuRow(icon: "doc.text.fill", tint: NoctaTheme.muted, title: "Логи и диагностика", subtitle: "Включаются одной кнопкой, удобно для issues") {
                         page = .logs
                     }
-                    NoctaMenuRow(icon: "star.fill", tint: NoctaTheme.gold, title: "Поддержать автора", subtitle: "Звёзды Telegram: 50 / 100 / 500 / 1000") {
+                    NoctaMenuRow(icon: "star.fill", tint: NoctaTheme.gold, title: "Поддержать автора", subtitle: "Звёзды Nocta: 50 / 100 / 500 / 1000") {
                         page = .support
                     }
 
                     sectionTitle("Ссылки")
                     linksCard
 
-                    Text("Nocta для Telegram iOS • версия " + appVersion)
+                    Text("Nocta для iOS • версия " + appVersion)
                         .font(.caption2)
                         .foregroundStyle(NoctaTheme.muted.opacity(0.75))
                         .frame(maxWidth: .infinity, alignment: .center)
@@ -234,7 +234,7 @@ struct NoctaRootView: View {
                             .padding(.vertical, 3)
                             .background(Capsule(style: .continuous).fill(NoctaTheme.accent.opacity(0.18)))
                     }
-                    Text("Возможности Telegram в одном месте")
+                    Text("Возможности Nocta в одном месте")
                         .font(.subheadline)
                         .foregroundStyle(NoctaTheme.muted)
                     Text("Версия " + appVersion)
@@ -359,7 +359,7 @@ struct NoctaRootView: View {
                             NoctaCatIcon(size: 34)
                         }
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Telegram")
+                            Text("Nocta")
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(.white)
                             Text("@NoctaTelegram")

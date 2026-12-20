@@ -11,7 +11,7 @@
 /* Do not translate */
 "Settings.Folders.BottomTabStyle.ios" = "iOS";
 /* Do not translate */
-"Settings.Folders.BottomTabStyle.telegram" = "Telegram";
+"Settings.Folders.BottomTabStyle.telegram" = "Nocta";
 /* Example: Hide "All Chats" */
 "Settings.Folders.AllChatsHidden" = "Skrýt \"%@\"";
 "Settings.Folders.RememberLast" = "Otevřít poslední složku";
@@ -82,8 +82,8 @@
 "Common.NoTelegramPremiumNeeded" = "Nepotřebujete **%@**!";
 "Common.RestartRequired" = "Vyžadován restart";
 "Common.RestartNow" = "Restartovat nyní";
-"Common.OpenTelegram" = "Otevřít Telegram";
-"Common.UseTelegramForPremium" = "Vezměte prosím na vědomí, že abyste získali Premium, musíte použít oficiální aplikaci Telegram . Jakmile získáte Telegram Premium, všechny jeho funkce budou k dispozici ve Noctau.";
+"Common.OpenTelegram" = "Otevřít Nocta";
+"Common.UseTelegramForPremium" = "Vezměte prosím na vědomí, že abyste získali Premium, musíte použít oficiální aplikaci Nocta . Jakmile získáte Nocta Premium, všechny jeho funkce budou k dispozici ve Noctau.";
 
 "Message.HoldToShowOrReport" = "Podržte pro zobrazení nebo nahlášení.";
 

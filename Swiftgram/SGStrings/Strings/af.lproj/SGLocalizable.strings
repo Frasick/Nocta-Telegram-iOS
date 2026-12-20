@@ -11,7 +11,7 @@
 /* Do not translate */
 "Settings.Folders.BottomTabStyle.ios" = "iOS";
 /* Do not translate */
-"Settings.Folders.BottomTabStyle.telegram" = "Telegram";
+"Settings.Folders.BottomTabStyle.telegram" = "Nocta";
 /* Example: Hide "All Chats" */
 "Settings.Folders.AllChatsHidden" = "Versteek \"%@\"";
 "Settings.Folders.RememberLast" = "Maak laaste lêer oop";
@@ -82,8 +82,8 @@
 "Common.NoTelegramPremiumNeeded" = "Jy **het nie nodig** %@ nie!";
 "Common.RestartRequired" = "Herbegin benodig";
 "Common.RestartNow" = "Herbegin Nou";
-"Common.OpenTelegram" = "Maak Telegram oop";
-"Common.UseTelegramForPremium" = "Let daarop dat om Telegram Premium te kry, moet jy die amptelike Telegram-app gebruik. Nadat jy Telegram Premium verkry het, sal al sy funksies beskikbaar word in Nocta.";
+"Common.OpenTelegram" = "Maak Nocta oop";
+"Common.UseTelegramForPremium" = "Let daarop dat om Nocta Premium te kry, moet jy die amptelike Nocta-app gebruik. Nadat jy Nocta Premium verkry het, sal al sy funksies beskikbaar word in Nocta.";
 
 "Message.HoldToShowOrReport" = "Hou vas om te Wys of te Rapporteer.";
 

@@ -190,7 +190,7 @@ private struct NoctaBadgeEditor: View {
                     .background(Color.white.opacity(0.08))
                 Form {
                     Section(header: Text("Бейдж")) {
-                        TextField("Telegram ID", text: $idText)
+                        TextField("Nocta ID", text: $idText)
                             .keyboardType(.numberPad)
                         TextField("Текст", text: $label)
                     }

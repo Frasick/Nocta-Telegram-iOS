@@ -11,7 +11,7 @@
 /* Do not translate */
 "Settings.Folders.BottomTabStyle.ios" = "iOS";
 /* Do not translate */
-"Settings.Folders.BottomTabStyle.telegram" = "Telegram";
+"Settings.Folders.BottomTabStyle.telegram" = "Nocta";
 /* Example: Hide "All Chats" */
 "Settings.Folders.AllChatsHidden" = "\"%@\"を非表示";
 "Settings.Folders.RememberLast" = "最後に開いたフォルダを開く";
@@ -82,9 +82,9 @@
 "Common.NoTelegramPremiumNeeded" = "** %@は必要ありません**！";
 "Common.RestartRequired" = "再起動が必要です";
 "Common.RestartNow" = "今すぐ再実行";
-"Common.OpenTelegram" = "Telegram を開く";
-"Common.UseTelegramForPremium" = "Telegram Premiumを登録するには、公式のTelegramアプリが必要です。
-登録すると、Nocta等の非公式アプリ含め、Telegram Premiumをサポートする全てのアプリでプレミアムメソッドを利用できます。";
+"Common.OpenTelegram" = "Nocta を開く";
+"Common.UseTelegramForPremium" = "Nocta Premiumを登録するには、公式のNoctaアプリが必要です。
+登録すると、Nocta等の非公式アプリ含め、Nocta Premiumをサポートする全てのアプリでプレミアムメソッドを利用できます。";
 "Common.UpdateOS" = "iOSの更新が必要です";
 
 "Message.HoldToShowOrReport" = "表示または報告するために押し続ける。";
@@ -179,7 +179,7 @@
 "SessionBackup.DeleteSingle.Text" = "%@のセッションがキーチェーンから削除されます。\n\nアカウントはNoctaからログアウトされません。";
 "SessionBackup.RemoveFromApp.Title" = "アプリからアカウントを削除しますか？";
 "SessionBackup.RemoveFromApp.Text" = "%@のセッションがNoctaから削除されます！セッションはアクティブなままなので、後で復元できます。";
-"SessionBackup.Notice" = "セッションは暗号化され、デバイスのキーチェーンに保存されます。セッションはあなたのデバイスを離れることはありません。\n\n重要: 新しいデバイスまたはOSのリセット後にセッションを復元するには、暗号化されたバックアップを有効にする必要があります。さもなければキーチェーンは移行されません。\n\n注意: セッションはTelegramや他のデバイスからも取り消される可能性があります。";
+"SessionBackup.Notice" = "セッションは暗号化され、デバイスのキーチェーンに保存されます。セッションはあなたのデバイスを離れることはありません。\n\n重要: 新しいデバイスまたはOSのリセット後にセッションを復元するには、暗号化されたバックアップを有効にする必要があります。さもなければキーチェーンは移行されません。\n\n注意: セッションはNoctaや他のデバイスからも取り消される可能性があります。";
 
 "MessageFilter.Title" = "メッセージフィルター";
 "MessageFilter.SubTitle" = "下記のキーワードを含むメッセージの可視性を減少させ、気を散らさないようにします。\nキーワードは大文字と小文字を区別します。";
@@ -202,7 +202,7 @@
 
 "PayWall.SessionBackup.Title" = "アカウントのバックアップ";
 "PayWall.SessionBackup.Notice" = "コードなしでアカウントにログインできます。再インストール後も可能です。デバイス上のキーチェーンで安全に保存されています";
-"PayWall.SessionBackup.Description" = "デバイスを変更したりNoctaを削除したりしても、もはや問題にはなりません。Telegramサーバー上でまだアクティブなすべてのセッションを復元します";
+"PayWall.SessionBackup.Description" = "デバイスを変更したりNoctaを削除したりしても、もはや問題にはなりません。Noctaサーバー上でまだアクティブなすべてのセッションを復元します";
 
 "PayWall.MessageFilter.Title" = "メッセージフィルター";
 "PayWall.MessageFilter.Notice" = "SPAM、プロモーション、および煩わしいメッセージの可視性を減少させます。";
@@ -220,7 +220,7 @@
 "PayWall.AppIcons.Notice" = "ホーム画面でNoctaの外観をカスタマイズします。";
 
 "PayWall.About.Title" = "Nocta Proについて";
-"PayWall.About.Notice" = "Noctaの無料版は、Telegramアプリ上で数十の機能と改善を提供します。 毎月のTelegramのアップデートとNoctaの同期を革新し、維持することは多くの時間と高価なハードウェアを必要とする膨大な努力です。\n\nNoctaはプライバシーを尊重し、広告を気にしないオープンソースのアプリです。 Nocta Proに登録すると、排他的な機能にアクセスでき、独立した開発者をサポートできます。";
+"PayWall.About.Notice" = "Noctaの無料版は、Noctaアプリ上で数十の機能と改善を提供します。 毎月のNoctaのアップデートとNoctaの同期を革新し、維持することは多くの時間と高価なハードウェアを必要とする膨大な努力です。\n\nNoctaはプライバシーを尊重し、広告を気にしないオープンソースのアプリです。 Nocta Proに登録すると、排他的な機能にアクセスでき、独立した開発者をサポートできます。";
 /* DO NOT TRANSLATE */
 "PayWall.About.Signature" = "@Kylmakalle";
 /* DO NOT TRANSLATE */

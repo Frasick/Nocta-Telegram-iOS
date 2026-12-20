@@ -64,7 +64,7 @@ public final class NoctaGiftStore: ObservableObject {
 
     @discardableResult
     public func send(_ record: NoctaGiftRecord, to: Int64) async -> String? {
-        guard selfID > 0 else { return "Укажи Telegram ID в настройках" }
+        guard selfID > 0 else { return "Укажи Nocta ID в настройках" }
         guard to > 0 else { return "Укажи ID получателя" }
         guard record.type != nil else { return "Неизвестный подарок" }
 

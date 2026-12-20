@@ -553,7 +553,7 @@ struct NoctaBotView: View {
                         VStack(alignment: .leading, spacing: 12) {
                             Toggle("Включить бота", isOn: $enabled)
                                 .tint(NoctaTheme.accent)
-                            SecureField("Токен Telegram-бота", text: $token)
+                            SecureField("Токен Nocta-бота", text: $token)
                                 .textInputAutocapitalization(.never)
                                 .autocorrectionDisabled()
                                 .textFieldStyle(.roundedBorder)
@@ -635,7 +635,7 @@ struct NoctaBotView: View {
                 let (data, response) = try await URLSession.shared.data(from: url)
                 guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
                     checking = false
-                    botStatus = "Telegram отклонил токен"
+                    botStatus = "Nocta отклонил токен"
                     return
                 }
                 let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
@@ -645,11 +645,11 @@ struct NoctaBotView: View {
                 if let username {
                     botStatus = "Бот на связи: @" + username
                 } else {
-                    botStatus = "Токен принят Telegram"
+                    botStatus = "Токен принят Nocta"
                 }
             } catch {
                 checking = false
-                botStatus = "Нет связи с Telegram API"
+                botStatus = "Нет связи с Nocta API"
             }
         }
     }
@@ -714,7 +714,7 @@ struct NoctaSupportView: View {
                         VStack(alignment: .leading, spacing: 6) {
                             Text("Поддержать автора")
                                 .font(.title2.bold())
-                            Text("Донат звёздами Telegram: 50 / 100 / 500 / 1000 ⭐. Спасибо за поддержку проекта.")
+                            Text("Донат звёздами Nocta: 50 / 100 / 500 / 1000 ⭐. Спасибо за поддержку проекта.")
                                 .font(.subheadline)
                                 .foregroundStyle(NoctaTheme.muted)
                         }
@@ -742,7 +742,7 @@ struct NoctaSupportView: View {
                         }
                     }
                     NoctaCard {
-                        Text("Кнопка открывает канал проекта в Telegram, где можно поддержать автора звёздами.")
+                        Text("Кнопка открывает канал проекта в Nocta, где можно поддержать автора звёздами.")
                             .font(.caption)
                             .foregroundStyle(NoctaTheme.muted)
                     }

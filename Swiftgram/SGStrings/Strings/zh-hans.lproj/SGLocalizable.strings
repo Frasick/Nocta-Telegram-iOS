@@ -11,7 +11,7 @@
 /* Do not translate */
 "Settings.Folders.BottomTabStyle.ios" = "iOS样式";
 /* Do not translate */
-"Settings.Folders.BottomTabStyle.telegram" = "Telegram样式";
+"Settings.Folders.BottomTabStyle.telegram" = "Nocta样式";
 /* Example: Hide "All Chats" */
 "Settings.Folders.AllChatsHidden" = "隐藏 \"%@\"";
 "Settings.Folders.RememberLast" = "打开上次分组";
@@ -86,8 +86,8 @@
 "Common.NoTelegramPremiumNeeded" = "此功能**无需** %@ 订阅！";
 "Common.RestartRequired" = "需要重启";
 "Common.RestartNow" = "立即重启";
-"Common.OpenTelegram" = "打开 Telegram";
-"Common.UseTelegramForPremium" = "请注意，您必须使用官方的 Telegram 客户端才可购买 Telegram Premium，一旦您获得 Telegram Premium，其所有功能也将在 Nocta 中生效。";
+"Common.OpenTelegram" = "打开 Nocta";
+"Common.UseTelegramForPremium" = "请注意，您必须使用官方的 Nocta 客户端才可购买 Nocta Premium，一旦您获得 Nocta Premium，其所有功能也将在 Nocta 中生效。";
 "Common.UpdateOS" = "需要 iOS 更新";
 
 "Message.HoldToShowOrReport" = "长按显示或举报";
@@ -182,7 +182,7 @@
 "SessionBackup.DeleteSingle.Text" = "%@ 会话将从钥匙串中删除。\n\n帐号将不会从 Nocta 登出。";
 "SessionBackup.RemoveFromApp.Title" = "从应用程序中移除帐户？";
 "SessionBackup.RemoveFromApp.Text" = "%@ 会话将从 Nocta 中移除！会话将保持活动状态，以便稍后恢复。";
-"SessionBackup.Notice" = "会话已加密并存储在设备的钥匙串中。会话永远不会离开您的设备。\n\n重要提示：要在新设备或操作系统重置后恢复会话，您必须启用加密备份，否则钥匙串将无法转移。\n\n注意：会话仍可能被Telegram或另一台设备撤销。";
+"SessionBackup.Notice" = "会话已加密并存储在设备的钥匙串中。会话永远不会离开您的设备。\n\n重要提示：要在新设备或操作系统重置后恢复会话，您必须启用加密备份，否则钥匙串将无法转移。\n\n注意：会话仍可能被Nocta或另一台设备撤销。";
 
 "MessageFilter.Title" = "消息过滤器";
 "MessageFilter.SubTitle" = "移除干扰，减少包含以下关键字的消息的可见性。\n关键字区分大小写。";
@@ -205,7 +205,7 @@
 
 "PayWall.SessionBackup.Title" = "账号备份";
 "PayWall.SessionBackup.Notice" = "即使在重新安装后也可以登录到没有代码的帐户。使用设备上的密钥链来安全存储。";
-"PayWall.SessionBackup.Description" = "更改设备或删除 Nocta 已不再是一个问题。还原在Telegram 服务器上仍然活跃的所有会话。";
+"PayWall.SessionBackup.Description" = "更改设备或删除 Nocta 已不再是一个问题。还原在Nocta 服务器上仍然活跃的所有会话。";
 
 "PayWall.MessageFilter.Title" = "消息过滤器";
 "PayWall.MessageFilter.Notice" = "减少 SPAM、促销和令人烦恼的消息的可见性。";
@@ -223,7 +223,7 @@
 "PayWall.AppIcons.Notice" = "自定义 Nocta 在主屏幕上的外观。";
 
 "PayWall.About.Title" = "关于 Nocta Pro";
-"PayWall.About.Notice" = "Nocta 的免费版本提供超过 Telegram 应用的多个功能和改进。创新并保持 Nocta 与每月的 Telegram 更新同步是一项庞大的工作，需要耗费大量的时间和昂贵的硬件。\n\nNocta 是一个开源应用，尊重您的隐私，并且不打扰您广告。订阅 Nocta Pro，您将获得独享特性并支持独立开发者。\n\n- @Kylmakalle";
+"PayWall.About.Notice" = "Nocta 的免费版本提供超过 Nocta 应用的多个功能和改进。创新并保持 Nocta 与每月的 Nocta 更新同步是一项庞大的工作，需要耗费大量的时间和昂贵的硬件。\n\nNocta 是一个开源应用，尊重您的隐私，并且不打扰您广告。订阅 Nocta Pro，您将获得独享特性并支持独立开发者。\n\n- @Kylmakalle";
 /* DO NOT TRANSLATE */
 "PayWall.About.Signature" = "@Kylmakalle";
 /* DO NOT TRANSLATE */

@@ -16,7 +16,7 @@
 /* Do not translate */
 "Settings.Folders.BottomTabStyle.ios" = "iOS";
 /* Do not translate */
-"Settings.Folders.BottomTabStyle.telegram" = "Telegram";
+"Settings.Folders.BottomTabStyle.telegram" = "Nocta";
 /* Example: Hide "All Chats" */
 "Settings.Folders.AllChatsHidden" = "Hide \"%@\"";
 "Settings.Folders.RememberLast" = "Open Last Folder";
@@ -47,7 +47,7 @@
 "Settings.Translation.QuickTranslateButton" = "Quick Translate button";
 "Settings.Translation.Backend" = "Service";
 /* Do not translate */
-"Settings.Translation.Backend.default" = "Telegram";
+"Settings.Translation.Backend.default" = "Nocta";
 /* Do not translate */
 "Settings.Translation.Backend.gtranslate" = "GTranslate";
 "Settings.Translation.Backend.system" = "System";
@@ -56,7 +56,7 @@
 "Settings.Transcription.Header" = "VOICE-TO-TEXT";
 "Settings.Transcription.Backend" = "Service";
 /* Do not translate */
-"Settings.Transcription.Backend.default" = "Telegram";
+"Settings.Transcription.Backend.default" = "Nocta";
 /* Do not translate */
 "Settings.Transcription.Backend.apple" = "Apple";
 "Settings.Transcription.Backend.Notice" = "Nocta will fallback to %@ if selected transcription service is not available.";
@@ -107,8 +107,8 @@
 "Common.NoTelegramPremiumNeeded" = "You **don't need** %@!";
 "Common.RestartRequired" = "Restart required";
 "Common.RestartNow" = "Restart Now";
-"Common.OpenTelegram" = "Open Telegram";
-"Common.UseTelegramForPremium" = "Please note that to get Telegram Premium, you must use the official Telegram app. Once you have obtained Telegram Premium, all its features will become available in Nocta.";
+"Common.OpenTelegram" = "Open Nocta";
+"Common.UseTelegramForPremium" = "Please note that to get Nocta Premium, you must use the official Nocta app. Once you have obtained Nocta Premium, all its features will become available in Nocta.";
 "Common.UpdateOS" = "iOS update required";
 "Common.KnowWhatYouDo" = "Please, change these settings only if you know what they do.";
 
@@ -159,7 +159,7 @@
 "Chat.ID" = "id";
 "Chat.ID.Copy" = "Copy ID";
 "Chat.ID.Copied" = "ID copied";
-"Chat.DataCenter.LearnMore" = "Learn more about Telegram Data Centers";
+"Chat.DataCenter.LearnMore" = "Learn more about Nocta Data Centers";
 
 "Settings.messageDoubleTapActionOutgoingEdit" = "Double-tap to edit message";
 
@@ -207,10 +207,10 @@
 "SessionBackup.DeleteSingle.Text" = "%@ session will be removed from Keychain.\n\nAccount will not be logged out from Nocta.";
 "SessionBackup.RemoveFromApp.Title" = "Remove account from App?";
 "SessionBackup.RemoveFromApp.Text" = "%@ session WILL BE REMOVED from Nocta! Session will remain active, so you can restore it later.";
-"SessionBackup.Notice" = "Sessions are encrypted and stored in the device Keychain. Sessions never leave your device.\n\nIMPORTANT: To restore sessions on a new device or after an OS reset, you MUST enable encrypted backups, otherwise Keychain won't be transfered.\n\nNOTE: Sessions may still be revoked by Telegram or from another device.";
+"SessionBackup.Notice" = "Sessions are encrypted and stored in the device Keychain. Sessions never leave your device.\n\nIMPORTANT: To restore sessions on a new device or after an OS reset, you MUST enable encrypted backups, otherwise Keychain won't be transfered.\n\nNOTE: Sessions may still be revoked by Nocta or from another device.";
 
-"AuthorizationError.Notice" = "Telegram logged out current session.";
-"AuthorizationError.PossibleReasons" = "Telegram does not provide the reason, but it may happen due to frequent IP/VPN change or session termination from another device.";
+"AuthorizationError.Notice" = "Nocta logged out current session.";
+"AuthorizationError.PossibleReasons" = "Nocta does not provide the reason, but it may happen due to frequent IP/VPN change or session termination from another device.";
 
 "MessageFilter.Title" = "Message Filter";
 "MessageFilter.SubTitle" = "Remove distractions and reduce visibility of messages containing keywords below.\nKeywords are case-sensitive.";
@@ -233,7 +233,7 @@
 
 "PayWall.SessionBackup.Title" = "Accounts Backup";
 "PayWall.SessionBackup.Notice" = "Log-in to accounts without code, even after reinstall. Secure storage with on-device Keychain.";
-"PayWall.SessionBackup.Description" = "Changing device or deleting Nocta is no longer an issue. Restore all Sessions that are still Active on Telegram servers.";
+"PayWall.SessionBackup.Description" = "Changing device or deleting Nocta is no longer an issue. Restore all Sessions that are still Active on Nocta servers.";
 
 "PayWall.MessageFilter.Title" = "Message Filter";
 "PayWall.MessageFilter.Notice" = "Reduce visibility of SPAM, promotions and annoying messages.";
@@ -251,7 +251,7 @@
 "PayWall.AppIcons.Notice" = "Customize Nocta look on your home screen and screenshots.";
 
 "PayWall.About.Title" = "About Nocta Pro";
-"PayWall.About.Notice" = "Free version of Nocta provides dozens of features and improvements over Telegram app. Innovating and keeping Nocta in sync with monthly Telegram updates is a huge effort that requires a lot of time and expensive hardware.\n\nNocta is an open-source app that respects your privacy and doesn't bother you with ads. Subscribing to Nocta Pro you get access to exclusive features and support an independent developer.";
+"PayWall.About.Notice" = "Free version of Nocta provides dozens of features and improvements over Nocta app. Innovating and keeping Nocta in sync with monthly Nocta updates is a huge effort that requires a lot of time and expensive hardware.\n\nNocta is an open-source app that respects your privacy and doesn't bother you with ads. Subscribing to Nocta Pro you get access to exclusive features and support an independent developer.";
 /* DO NOT TRANSLATE */
 "PayWall.About.Signature" = "@Kylmakalle";
 /* DO NOT TRANSLATE */

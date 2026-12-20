@@ -131,7 +131,7 @@ struct NoctaGiftsView: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Отправить")
                     .font(.headline)
-                TextField("Telegram ID получателя", text: $recipient)
+                TextField("Nocta ID получателя", text: $recipient)
                     .keyboardType(.numberPad)
                     .textFieldStyle(.roundedBorder)
                 HStack {
@@ -180,7 +180,7 @@ struct NoctaGiftsView: View {
                 }
                 .disabled(isSending || recipient.trimmingCharacters(in: .whitespaces).isEmpty)
                 if account.id <= 0 {
-                    Text("Сначала войди в аккаунт Telegram.")
+                    Text("Сначала войди в аккаунт Nocta.")
                         .font(.caption)
                         .foregroundStyle(NoctaTheme.red)
                 }

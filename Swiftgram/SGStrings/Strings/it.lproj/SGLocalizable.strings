@@ -82,8 +82,8 @@
 "Common.NoTelegramPremiumNeeded" = "**Non hai bisogno** di %@!";
 "Common.RestartRequired" = "Riavvio richiesto";
 "Common.RestartNow" = "Riavvia Adesso";
-"Common.OpenTelegram" = "Apri Telegram";
-"Common.UseTelegramForPremium" = "Si prega di notare che per ottenere Telegram Premium, è necessario utilizzare l'app ufficiale Telegram. Una volta ottenuto Telegram Premium, tutte le sue funzionalità saranno disponibili su Nocta.";
+"Common.OpenTelegram" = "Apri Nocta";
+"Common.UseTelegramForPremium" = "Si prega di notare che per ottenere Nocta Premium, è necessario utilizzare l'app ufficiale Nocta. Una volta ottenuto Nocta Premium, tutte le sue funzionalità saranno disponibili su Nocta.";
 
 "Message.HoldToShowOrReport" = "Tieni premuto per mostrare o segnalare.";
 

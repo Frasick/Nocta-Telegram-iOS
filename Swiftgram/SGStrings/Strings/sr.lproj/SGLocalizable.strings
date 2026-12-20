@@ -11,11 +11,11 @@
 /* Do not translate */
 "Settings.Folders.BottomTabStyle.ios" = "iOS";
 /* Do not translate */
-"Settings.Folders.BottomTabStyle.telegram" = "Телеграм";
+"Settings.Folders.BottomTabStyle.telegram" = "Nocta";
 /* Example: Hide "All Chats" */
 "Settings.Folders.AllChatsHidden" = "Сакриј \"%@\"";
 "Settings.Folders.RememberLast" = "Отвори последњу фасциклу";
-"Settings.Folders.RememberLast.Notice" = "Свифтграм ће отворити последње коришћену фасциклу када поново покренете апликацију или измените налоге.";
+"Settings.Folders.RememberLast.Notice" = "Nocta ће отворити последње коришћену фасциклу када поново покренете апликацију или измените налоге.";
 
 "Settings.Folders.CompactNames" = "Мањи размак";
 "Settings.Folders.AllChatsTitle" = "Наслов \"Сви Четови\"";
@@ -82,8 +82,8 @@
 "Common.NoTelegramPremiumNeeded" = "Не треба вам **%@**!";
 "Common.RestartRequired" = "Потребно поновно покретање";
 "Common.RestartNow" = "Поново покрени сада";
-"Common.OpenTelegram" = "Отвори Телеграм";
-"Common.UseTelegramForPremium" = "Обратите пажњу да бисте добили Телеграм Премијум, морате користити официјалну Телеграм апликацију. Након што стечете Телеграм Премијум, све његове функције ће бити доступне у Свифтграму.";
+"Common.OpenTelegram" = "Отвори Nocta";
+"Common.UseTelegramForPremium" = "Обратите пажњу да бисте добили Nocta Премијум, морате користити официјалну Nocta апликацију. Након што стечете Nocta Премијум, све његове функције ће бити доступне у Nocta.";
 
 "Message.HoldToShowOrReport" = "Држи да би показао или пријавио.";
 
