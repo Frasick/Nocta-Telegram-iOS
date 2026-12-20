@@ -17,7 +17,7 @@
 			<string>INStartAudioCallIntent</string>
 			<key>IntentExamples</key>
 			<array>
-				<string>Telepon Alice lewat Telegram</string>
+				<string>Telepon Alice lewat Nocta</string>
 			</array>
 		</dict>
 		<dict>
@@ -25,7 +25,7 @@
 			<string>INSearchForMessagesIntent</string>
 			<key>IntentExamples</key>
 			<array>
-				<string>Bacakan pesan saya yang belum dibaca di Telegram</string>
+				<string>Bacakan pesan saya yang belum dibaca di Nocta</string>
 			</array>
 		</dict>
 		<dict>
@@ -33,7 +33,7 @@
 			<string>INSetMessageAttributeIntent</string>
 			<key>IntentExamples</key>
 			<array>
-				<string>Tandai pesan saya di Telegram sebagai sudah dibaca</string>
+				<string>Tandai pesan saya di Nocta sebagai sudah dibaca</string>
 			</array>
 		</dict>
 		<dict>
@@ -41,7 +41,7 @@
 			<string>INSearchCallHistoryIntent</string>
 			<key>IntentExamples</key>
 			<array>
-				<string>Tampilkan panggilan tak terjawab saya di Telegram</string>
+				<string>Tampilkan panggilan tak terjawab saya di Nocta</string>
 			</array>
 		</dict>
 	</array>

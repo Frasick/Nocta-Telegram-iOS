@@ -17,7 +17,7 @@
 			<string>INStartAudioCallIntent</string>
 			<key>IntentExamples</key>
 			<array>
-				<string>Позвони Алисе через Telegram</string>
+				<string>Позвони Алисе через Nocta</string>
 			</array>
 		</dict>
 		<dict>
@@ -25,7 +25,7 @@
 			<string>INSearchForMessagesIntent</string>
 			<key>IntentExamples</key>
 			<array>
-				<string>Прочитай мои непрочитанные сообщения в Telegram</string>
+				<string>Прочитай мои непрочитанные сообщения в Nocta</string>
 			</array>
 		</dict>
 		<dict>
@@ -33,7 +33,7 @@
 			<string>INSetMessageAttributeIntent</string>
 			<key>IntentExamples</key>
 			<array>
-				<string>Отметь мои сообщения в Telegram как прочитанные</string>
+				<string>Отметь мои сообщения в Nocta как прочитанные</string>
 			</array>
 		</dict>
 		<dict>
@@ -41,7 +41,7 @@
 			<string>INSearchCallHistoryIntent</string>
 			<key>IntentExamples</key>
 			<array>
-				<string>Покажи мои пропущенные звонки в Telegram</string>
+				<string>Покажи мои пропущенные звонки в Nocta</string>
 			</array>
 		</dict>
 	</array>

@@ -83,7 +83,7 @@
 "Common.RestartRequired" = "إعادة التشغيل مطلوب";
 "Common.RestartNow" = "إعادة التشغيل الآن";
 "Common.OpenTelegram" = "افتح Nocta";
-"Common.UseTelegramForPremium" = "يُرجى ملاحظة أنه للحصول على Nocta Premium، يجب عليك استخدام تطبيق تيليجرام الرسمي. بمجرد حصولك على Nocta Premium، ستصبح جميع ميزاته متاحة في Nocta.";
+"Common.UseTelegramForPremium" = "يُرجى ملاحظة أنه للحصول على Nocta Premium، يجب عليك استخدام تطبيق Nocta الرسمي. بمجرد حصولك على Nocta Premium، ستصبح جميع ميزاته متاحة في Nocta.";
 
 "Message.HoldToShowOrReport" = "اضغط للعرض أو الإبلاغ.";
 

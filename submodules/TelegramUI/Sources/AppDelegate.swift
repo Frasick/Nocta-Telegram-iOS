@@ -94,6 +94,8 @@ private func noctaBacktraceSymbolsFd(_ buffer: UnsafeMutablePointer<UnsafeMutabl
 
 private var noctaCrashLogFD: Int32 = -1
 private var noctaCrashReportWindow: UIWindow?
+private var noctaPendingCrashReport: String?
+private var noctaCrashReportMode = false
 
 private let noctaStageBuffer: UnsafeMutablePointer<CChar> = {
     let pointer = UnsafeMutablePointer<CChar>.allocate(capacity: 256)
@@ -241,9 +243,19 @@ private func noctaShowPreviousCrashReportIfNeeded() -> Bool {
     guard let url = noctaCrashLogURL(), let data = try? Data(contentsOf: url), let text = String(data: data, encoding: .utf8), !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
         return false
     }
-    let window = UIWindow(frame: UIScreen.main.bounds)
+    noctaPendingCrashReport = text
+    noctaCrashReportMode = true
+    return true
+}
+
+private func noctaPresentPendingCrashReportIfNeeded(scene: UIWindowScene) -> Bool {
+    guard let report = noctaPendingCrashReport else {
+        return false
+    }
+    noctaPendingCrashReport = nil
+    let window = UIWindow(windowScene: scene)
     window.backgroundColor = UIColor.black
-    window.rootViewController = NoctaCrashReportController(report: text)
+    window.rootViewController = NoctaCrashReportController(report: report)
     window.windowLevel = UIWindow.Level(rawValue: UIWindow.Level.alert.rawValue + 1.0)
     noctaCrashReportWindow = window
     window.makeKeyAndVisible()
@@ -2084,6 +2096,10 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
     }
 
     func attach(scene: UIWindowScene, connectionOptions: UIScene.ConnectionOptions) {
+        if noctaPresentPendingCrashReportIfNeeded(scene: scene) {
+            self.window = noctaCrashReportWindow
+            return
+        }
         self.statusBarHost?.scene = scene
         self.window?.windowScene = scene
 
@@ -2333,6 +2349,9 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
     }
 
     func handleWillResignActive() {
+        if noctaCrashReportMode {
+            return
+        }
         self.isActiveValue = false
         self.isActivePromise.set(false)
         self.clearNotificationsManager?.commitNow()
@@ -2360,6 +2379,9 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
     }
 
     func handleDidEnterBackground() {
+        if noctaCrashReportMode {
+            return
+        }
         let _ = (self.sharedContextPromise.get()
         |> take(1)
         |> deliverOnMainQueue).start(next: { sharedApplicationContext in
@@ -2407,6 +2429,9 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
     }
 
     func handleWillEnterForeground() {
+        if noctaCrashReportMode {
+            return
+        }
         if self.isActiveValue {
             self.isInForegroundValue = true
             self.isInForegroundPromise.set(true)
@@ -2450,6 +2475,9 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
     }
 
     func handleDidBecomeActive() {
+        if noctaCrashReportMode {
+            return
+        }
         self.isInForegroundValue = true
         self.isInForegroundPromise.set(true)
         self.isActiveValue = true

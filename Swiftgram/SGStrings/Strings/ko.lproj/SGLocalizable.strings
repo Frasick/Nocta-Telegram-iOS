@@ -82,8 +82,8 @@
 "Common.NoTelegramPremiumNeeded" = "%@이(가) **필요하지 않습니다**!";
 "Common.RestartRequired" = "재시작 필요";
 "Common.RestartNow" = "지금 재시작";
-"Common.OpenTelegram" = "텔레그램 열기";
-"Common.UseTelegramForPremium" = "텔레그램 프리미엄을 받으려면 공식 텔레그램 앱을 사용해야 합니다. 텔레그램 프리미엄을 획득하면 모든 기능이 Nocta에서 사용 가능해집니다.";
+"Common.OpenTelegram" = "Nocta 열기";
+"Common.UseTelegramForPremium" = "Nocta 프리미엄을 받으려면 공식 Nocta 앱을 사용해야 합니다. Nocta 프리미엄을 획득하면 모든 기능이 Nocta에서 사용 가능해집니다.";
 
 "Message.HoldToShowOrReport" = "보여주거나 신고하기 위해 길게 누르세요.";
 

@@ -11,7 +11,7 @@
 /* Do not translate */
 "Settings.Folders.BottomTabStyle.ios" = "iOS";
 /* Do not translate */
-"Settings.Folders.BottomTabStyle.telegram" = "טלגרם";
+"Settings.Folders.BottomTabStyle.telegram" = "Nocta";
 /* Example: Hide "All Chats" */
 "Settings.Folders.AllChatsHidden" = "להסתיר \"%@\"";
 "Settings.Folders.RememberLast" = "פתח את התיקיה האחרונה";
@@ -82,8 +82,8 @@
 "Common.NoTelegramPremiumNeeded" = "אין **צורך** ב%@!";
 "Common.RestartRequired" = "נדרש הפעלה מחדש";
 "Common.RestartNow" = "הפעל מחדש עכשיו";
-"Common.OpenTelegram" = "פתח טלגרם";
-"Common.UseTelegramForPremium" = "שים לב כי כדי לקבל Nocta Premium, עליך להשתמש באפליקציית Nocta הרשמית. לאחר שקיבלת טלגרם פרימיום, כל התכונות שלו יהיו זמינות ב־Nocta.";
+"Common.OpenTelegram" = "פתח Nocta";
+"Common.UseTelegramForPremium" = "שים לב כי כדי לקבל Nocta Premium, עליך להשתמש באפליקציית Nocta הרשמית. לאחר שקיבלת Nocta פרימיום, כל התכונות שלו יהיו זמינות ב־Nocta.";
 
 "Message.HoldToShowOrReport" = "החזק כדי להציג או לדווח.";
 
